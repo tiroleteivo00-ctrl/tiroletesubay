@@ -2,99 +2,154 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="d2rtrjx0jrTIFrBC92tz1j1iYO82DeXtADLcWIkzRnY" />
 
-    <meta name="google-site-verification" content="d2rtrjx0jrTIFrBC92tz1j1iYO82DeXtADLcWIkzRnY" />
+<title>TiroleteSubay - Jogar Online</title>
+<meta name="description" content="TiroleteSubay - Joga, bate recordes e sobe no ranking mundial!">
 
-    <title>TiroleteSubay - Jogar Online</title>
-    <meta name="description" content="Bem-vindo ao TiroleteSubay! Descobre jogos e diverte-te online.">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: white;
-        }
+header {
+    background: #172554;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 3px solid #facc15;
+}
 
-        header {
-            background: #172554;
-            padding: 25px;
-            text-align: center;
-            border-bottom: 3px solid #facc15;
-        }
+header h1 {
+    font-size: 36px;
+    letter-spacing: 3px;
+}
 
-        header h1 {
-            font-size: 38px;
-            letter-spacing: 3px;
-        }
+header p {
+    color: #bfdbfe;
+    margin-top: 8px;
+}
 
-        header p {
-            color: #bfdbfe;
-            margin-top: 8px;
-        }
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+}
 
-        .hero {
-            text-align: center;
-            padding: 55px 20px;
-        }
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
 
-        .hero h2 {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
+.hero p {
+    color: #cbd5e1;
+    margin-bottom: 22px;
+}
 
-        .hero p {
-            color: #cbd5e1;
-            margin-bottom: 25px;
-        }
+.play-button, button {
+    background: #facc15;
+    color: #172554;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-        .play-button {
-            display: inline-block;
-            background: #facc15;
-            color: #172554;
-            padding: 17px 45px;
-            border-radius: 12px;
-            font-size: 20px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+section {
+    max-width: 950px;
+    margin: auto;
+    padding: 25px 20px;
+    text-align: center;
+}
 
-        .game {
-            max-width: 1000px;
-            margin: auto;
-            padding: 25px;
-            text-align: center;
-        }
+.game-screen, .panel {
+    background: #1e293b;
+    border: 2px solid #facc15;
+    border-radius: 15px;
+    padding: 28px 20px;
+    margin-top: 18px;
+}
 
-        .game h2 {
-            margin-bottom: 20px;
-        }
+.game-screen p, .panel p {
+    color: #cbd5e1;
+    margin-top: 12px;
+}
 
-        .game-screen {
-            background: #1e293b;
-            border: 2px solid #facc15;
-            border-radius: 15px;
-            padding: 70px 20px;
-        }
+#timer {
+    font-size: 48px;
+    color: #facc15;
+    font-weight: bold;
+    margin: 20px;
+}
 
-        .game-screen p {
-            color: #cbd5e1;
-            margin-top: 12px;
-        }
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    width: 100%;
+    max-width: 280px;
+    margin: 10px 0;
+    font-size: 16px;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #94a3b8;
-        }
-    </style>
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button.secondary {
+    background: #334155;
+    color: white;
+    border: 1px solid #64748b;
+}
+
+#status {
+    color: #facc15;
+    font-weight: bold;
+    min-height: 22px;
+}
+
+#ranking {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.rank-item {
+    background: #334155;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    margin-top: 25px;
+}
+
+.note {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+</style>
 </head>
 
 <body>
@@ -104,24 +159,219 @@
     <p>RUN • PLAY • ENJOY</p>
 </header>
 
-<section class="hero">
+<div class="hero">
     <h2>ESTÁS PRONTO PARA JOGAR?</h2>
-    <p>Entra no mundo TiroleteSubay!</p>
+    <p>Joga, supera os teus limites e conquista o primeiro lugar!</p>
     <a href="#jogo" class="play-button">JOGAR AGORA</a>
-</section>
+</div>
 
-<section class="game" id="jogo">
-    <h2>TIROLETSUBAY GAME</h2>
+<section id="jogo">
+    <h2>🎮 ÁREA DO JOGO</h2>
 
     <div class="game-screen">
-        <h3>🎮 ÁREA DO JOGO</h3>
-        <p>O jogo será apresentado aqui.</p>
+        <h3>SUBWAY SURFERS ENHANCED EDITION</h3>
+        <p>O jogo será integrado aqui quando tivermos acesso autorizado.</p>
+        <p class="note">A integração do jogo e a deteção automática das moedas ainda estão pendentes.</p>
+    </div>
+</section>
+
+<section>
+    <h2>⏱️ TEMPORIZADOR</h2>
+
+    <div class="panel">
+        <p>Tempo sem apanhar moedas</p>
+        <div id="timer">00:00.0</div>
+        <p id="status">À espera de começar uma demonstração.</p>
+
+        <div class="buttons">
+            <button onclick="startGame()">NOVA PARTIDA</button>
+            <button class="secondary" onclick="revive()">REVIVER</button>
+            <button class="secondary" onclick="collectCoin()">APANHAR MOEDA</button>
+        </div>
+
+        <p class="note">
+            Demonstração: usa os botões para testar as regras.
+            Morrer e reviver não reinicia o tempo.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>🏆 O MEU RECORDE</h2>
+    <div class="panel">
+        <div id="bestTime">00:00.0</div>
+        <p>Melhor tempo guardado neste dispositivo.</p>
+    </div>
+</section>
+
+<section>
+    <h2>🌍 TIROLETSUBAY GLOBAL RANKING</h2>
+
+    <div class="panel">
+        <input id="nickname" maxlength="16" placeholder="Escolhe o teu nickname">
+        <br>
+        <button onclick="saveNickname()">GUARDAR NOME</button>
+        <div id="ranking">
+            <p>Ainda não existem resultados.</p>
+        </div>
+        <p class="note">
+            Por enquanto, os resultados são guardados neste dispositivo.
+            Um ranking mundial partilhado exige uma base de dados online.
+        </p>
     </div>
 </section>
 
 <footer>
-    © 2026 TiroleteSubay
+    © 2026 TiroleteSubay — RUN • PLAY • ENJOY
 </footer>
+
+<script>
+let startTime = null;
+let elapsed = 0;
+let running = false;
+let finished = false;
+let timerInterval = null;
+
+let best = Number(localStorage.getItem("tiroleteBest") || 0);
+let nickname = localStorage.getItem("tiroleteNickname") || "";
+
+document.getElementById("nickname").value = nickname;
+
+function formatTime(ms) {
+    let tenths = Math.floor(ms / 100);
+    let minutes = Math.floor(tenths / 600);
+    let seconds = Math.floor((tenths % 600) / 10);
+    let decimal = tenths % 10;
+
+    return String(minutes).padStart(2, "0") + ":" +
+           String(seconds).padStart(2, "0") + "." + decimal;
+}
+
+function updateTimer() {
+    let current = elapsed;
+
+    if (running) {
+        current += Date.now() - startTime;
+    }
+
+    document.getElementById("timer").textContent =
+        formatTime(current);
+}
+
+function startGame() {
+    clearInterval(timerInterval);
+
+    elapsed = 0;
+    startTime = Date.now();
+    running = true;
+    finished = false;
+
+    document.getElementById("status").textContent =
+        "Partida iniciada! Boa sorte!";
+
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 100);
+}
+
+function revive() {
+    if (!running || finished) return;
+
+    elapsed += Date.now() - startTime;
+    startTime = Date.now();
+
+    document.getElementById("status").textContent =
+        "Revives-te! O temporizador continua.";
+
+    updateTimer();
+}
+
+function collectCoin() {
+    if (!running || finished) return;
+
+    elapsed += Date.now() - startTime;
+    running = false;
+    finished = true;
+
+    clearInterval(timerInterval);
+
+    document.getElementById("status").textContent =
+        "Apanhaste uma moeda! Tempo parado.";
+
+    updateTimer();
+    saveResult(elapsed);
+}
+
+function saveNickname() {
+    let name = document.getElementById("nickname").value.trim();
+
+    if (!name) {
+        alert("Escreve um nickname primeiro!");
+        return;
+    }
+
+    nickname = name;
+    localStorage.setItem("tiroleteNickname", nickname);
+    showRanking();
+}
+
+function saveResult(time) {
+    if (!nickname) {
+        document.getElementById("status").textContent +=
+            " Escolhe um nickname para guardar o resultado.";
+        return;
+    }
+
+    if (time > best) {
+        best = time;
+        localStorage.setItem("tiroleteBest", best);
+        document.getElementById("bestTime").textContent =
+            formatTime(best);
+    }
+
+    let results = JSON.parse(
+        localStorage.getItem("tiroleteResults") || "[]"
+    );
+
+    results.push({ name: nickname, time: time });
+    results.sort((a, b) => b.time - a.time);
+    results = results.slice(0, 10);
+
+    localStorage.setItem("tiroleteResults", JSON.stringify(results));
+    showRanking();
+}
+
+function showRanking() {
+    let results = JSON.parse(
+        localStorage.getItem("tiroleteResults") || "[]"
+    );
+
+    let area = document.getElementById("ranking");
+
+    if (results.length === 0) {
+        area.innerHTML = "<p>Ainda não existem resultados.</p>";
+        return;
+    }
+
+    area.innerHTML = results.map((item, index) => {
+        let medal = ["🥇", "🥈", "🥉"][index] || (index + 1) + "º";
+
+        let row = document.createElement("div");
+        row.className = "rank-item";
+
+        let left = document.createElement("span");
+        left.textContent = medal + " " + item.name;
+
+        let right = document.createElement("strong");
+        right.textContent = formatTime(item.time);
+
+        row.append(left, right);
+        return row.outerHTML;
+    }).join("");
+}
+
+document.getElementById("bestTime").textContent = formatTime(best);
+showRanking();
+</script>
 
 </body>
 </html>
