@@ -9,23 +9,29 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0f172a;color:white;font-family:Arial,sans-serif;text-align:center}
-header{padding:22px;background:#172554;border-bottom:3px solid #facc15}
+header{background:#172554;padding:22px;border-bottom:3px solid #facc15}
 header h1{letter-spacing:3px}
 header p{color:#bfdbfe;margin-top:7px}
-section{max-width:950px;margin:auto;padding:20px 12px}
+section{max-width:1000px;margin:auto;padding:18px 12px}
 .panel{background:#1e293b;border:1px solid #475569;border-radius:14px;padding:16px;margin-top:12px}
-select,button,input{padding:12px;border:0;border-radius:8px;margin:5px;font-size:15px}
-select,input{background:#e2e8f0;color:#0f172a}
+select,button{padding:12px;border:0;border-radius:8px;margin:5px;font-size:15px}
+select{background:#e2e8f0;color:#0f172a}
 button{background:#facc15;color:#172554;font-weight:bold;cursor:pointer}
 button.dark{background:#334155;color:white}
-#game{width:100%;height:480px;display:block;border:3px solid #facc15;border-radius:12px;overflow:hidden}
-.stats{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin:12px}
+.stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:12px}
 .stats strong{color:#facc15}
-#timer{font-size:38px;color:#facc15;font-weight:bold;margin:8px}
+#game{position:relative;width:100%;height:500px;overflow:hidden;border:3px solid #facc15;border-radius:12px;background:#111827}
+#game canvas{display:block;width:100%;height:100%}
 #message{color:#facc15;min-height:25px;margin:10px}
+#timer{font-size:38px;color:#facc15;font-weight:bold;margin:8px}
 .note{font-size:13px;color:#94a3b8;line-height:1.5;margin-top:12px}
-.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.controls button{font-size:20px;min-width:65px}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.controls button{min-width:65px;font-size:18px}
+#gameOver{position:absolute;inset:0;background:#020617dd;display:none;align-items:center;justify-content:center;z-index:5}
+#gameOver .box{background:#172554;border:2px solid #facc15;border-radius:18px;padding:25px;width:min(90%,380px)}
+#gameOver h2{font-size:34px;color:#facc15;margin-bottom:15px}
+#gameOver p{margin:10px}
+#gameOver button{width:90%;margin-top:8px}
 footer{padding:25px;color:#94a3b8}
 </style>
 </head>
@@ -58,7 +64,7 @@ footer{padding:25px;color:#94a3b8}
 <option value="space">Espacial</option>
 </select>
 </label>
-<p class="note">Todas as personagens e skates estão disponíveis nesta versão.</p>
+<p class="note">Todas as opções estão desbloqueadas nesta versão.</p>
 </div>
 </section>
 
@@ -68,10 +74,22 @@ footer{padding:25px;color:#94a3b8}
 <div class="stats">
 <div>Moedas: <strong>∞</strong></div>
 <div>Chaves: <strong>∞</strong></div>
-<div>Apanhadas: <strong id="collected">0</strong></div>
+<div>Apanhadas: <strong id="coins">0</strong></div>
+<div>Pontuação: <strong id="score">0</strong></div>
 </div>
 
-<div id="game"></div>
+<div id="game">
+<div id="gameOver">
+ <div class="box">
+  <h2>FIM DE JOGO</h2>
+  <p>Pontuação: <strong id="finalScore">0</strong></p>
+  <p>Moedas apanhadas: <strong id="finalCoins">0</strong></p>
+  <button onclick="revive()">🔑 REVIVER</button>
+  <button onclick="startGame()">JOGAR NOVAMENTE</button>
+ </div>
+</div>
+</div>
+
 <div id="message">Carrega em NOVA PARTIDA para começar!</div>
 
 <div class="controls">
@@ -82,8 +100,8 @@ footer{padding:25px;color:#94a3b8}
 </div>
 <div class="controls">
 <button onclick="startGame()">NOVA PARTIDA</button>
-<button id="reviveButton" onclick="revive()" style="display:none">REVIVER</button>
 </div>
+
 <p class="note">
 Computador: setas para mudar de carril, espaço para saltar e seta para baixo para deslizar.<br>
 Telemóvel: desliza o dedo para os lados, para cima ou para baixo.
@@ -97,7 +115,7 @@ Telemóvel: desliza o dedo para os lados, para cima ou para baixo.
 <p>Tempo até à primeira moeda</p>
 <div id="timer">00:00.0</div>
 <p id="timerStatus">À espera da partida.</p>
-<p class="note">O temporizador continua depois de reviver e para quando apanhares a primeira moeda.</p>
+<p class="note">O tempo continua depois de reviver e para quando apanhares a primeira moeda.</p>
 </div>
 </section>
 
@@ -114,70 +132,83 @@ Telemóvel: desliza o dedo para os lados, para cima ou para baixo.
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const container=document.getElementById('game');
+const game=document.getElementById('game');
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87ceeb);
-scene.fog=new THREE.Fog(0x87ceeb,25,100);
+scene.fog=new THREE.Fog(0x87ceeb,35,110);
 
-const camera=new THREE.PerspectiveCamera(65,container.clientWidth/480,0.1,150);
-camera.position.set(0,6,11);
-camera.lookAt(0,1,-10);
+const camera=new THREE.PerspectiveCamera(65,game.clientWidth/500,0.1,150);
+camera.position.set(0,5.5,11);
+camera.lookAt(0,1,-12);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(container.clientWidth,480);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-container.appendChild(renderer.domElement);
+renderer.setSize(game.clientWidth,500);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+game.prepend(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x526078,2));
-const sunlight=new THREE.DirectionalLight(0xffffff,2);
-sunlight.position.set(-5,12,8);
-scene.add(sunlight);
 
-const material=(color)=>new THREE.MeshStandardMaterial({color});
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-8,15,8);
+sun.castShadow=true;
+scene.add(sun);
+
+const mat=(color,roughness=0.8)=>new THREE.MeshStandardMaterial({color,roughness});
+
 const ground=new THREE.Mesh(
  new THREE.PlaneGeometry(200,200),
- material(0x64748b)
+ mat(0x64748b)
 );
 ground.rotation.x=-Math.PI/2;
-ground.position.y=-0.08;
+ground.position.y=-0.12;
+ground.receiveShadow=true;
 scene.add(ground);
 
 const road=new THREE.Mesh(
- new THREE.PlaneGeometry(9,150),
- material(0x303b50)
+ new THREE.PlaneGeometry(10,160),
+ mat(0x303b50)
 );
 road.rotation.x=-Math.PI/2;
-road.position.set(0,0,-35);
+road.position.set(0,-0.05,-35);
 scene.add(road);
 
-const laneX=[-2.7,0,2.7];
+const laneX=[-3,0,3];
 
+const rails=[];
 for(let i=0;i<3;i++){
- const rail1=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.12,150),material(0x9ca3af));
- rail1.position.set(laneX[i]-0.8,0.08,-35);
- scene.add(rail1);
- const rail2=rail1.clone();
- rail2.position.x=laneX[i]+0.8;
- scene.add(rail2);
+ for(let side of [-1,1]){
+  const rail=new THREE.Mesh(
+   new THREE.BoxGeometry(0.13,0.15,160),
+   mat(0xb8c3d1,0.35)
+  );
+  rail.position.set(laneX[i]+side*0.9,0.08,-35);
+  scene.add(rail);
+  rails.push(rail);
+ }
 }
 
 const sleepers=[];
-for(let i=0;i<45;i++){
- const sleeper=new THREE.Mesh(new THREE.BoxGeometry(8,0.12,0.35),material(0x783f24));
- sleeper.position.set(0,0.02,-70+i*3);
- scene.add(sleeper);
- sleepers.push(sleeper);
+for(let i=0;i<48;i++){
+ const s=new THREE.Mesh(
+  new THREE.BoxGeometry(9,0.14,0.4),
+  mat(0x75452d)
+ );
+ s.position.set(0,0.02,-90+i*3);
+ scene.add(s);
+ sleepers.push(s);
 }
 
 const buildings=[];
-for(let side of [-1,1]){
- for(let i=0;i<18;i++){
-  const h=5+Math.random()*12;
+for(const side of [-1,1]){
+ for(let i=0;i<20;i++){
+  const h=5+Math.random()*13;
   const b=new THREE.Mesh(
    new THREE.BoxGeometry(4,h,5),
-   material([0x475569,0x64748b,0x334155,0x526078][Math.floor(Math.random()*4)])
+   mat([0x475569,0x64748b,0x334155,0x526078][Math.floor(Math.random()*4)])
   );
-  b.position.set(side*(8+Math.random()*4),h/2,-65+i*7);
+  b.position.set(side*(9+Math.random()*3),h/2,-80+i*7);
   scene.add(b);
   buildings.push(b);
  }
@@ -185,49 +216,59 @@ for(let side of [-1,1]){
 
 function makePlayer(){
  const group=new THREE.Group();
- const skin=material(0xffc28b);
- const shirt=material(0x2563eb);
- const pants=material(0x172554);
- const shoe=material(0x111827);
+ const torso=new THREE.Mesh(new THREE.BoxGeometry(0.85,1.1,0.5),mat(0x2563eb));
+ torso.position.y=1.5;
+ group.add(torso);
 
- const body=new THREE.Mesh(new THREE.BoxGeometry(0.8,1.1,0.45),shirt);
- body.position.y=1.55;group.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(0.38,24,18),mat(0xffc28b));
+ head.position.y=2.35;
+ group.add(head);
 
- const head=new THREE.Mesh(new THREE.SphereGeometry(0.36,20,16),skin);
- head.position.y=2.35;group.add(head);
-
- const hair=new THREE.Mesh(new THREE.SphereGeometry(0.37,16,12),material(0x252525));
- hair.scale.set(1,0.55,1);hair.position.y=2.58;group.add(hair);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(0.39,18,14),mat(0x252525));
+ hair.scale.y=0.55;
+ hair.position.y=2.58;
+ group.add(hair);
 
  const arms=[];
- for(let side of [-1,1]){
-  const arm=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.9,0.25),shirt);
+ const legs=[];
+ for(const side of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.85,0.25),mat(0x2563eb));
   arm.position.set(side*0.55,1.55,0);
-  group.add(arm);arms.push(arm);
+  group.add(arm);
+  arms.push(arm);
 
-  const leg=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.8,0.32),pants);
-  leg.position.set(side*0.23,0.62,0);
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.8,0.35),mat(0x172554));
+  leg.position.set(side*0.23,0.55,0);
   group.add(leg);
+  legs.push(leg);
 
-  const foot=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.2,0.55),shoe);
-  foot.position.set(side*0.23,0.18,-0.08);
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(0.38,0.2,0.55),mat(0x111827));
+  foot.position.set(side*0.23,0.12,-0.08);
   group.add(foot);
  }
- group.userData.arms=arms;
+ group.userData={arms,legs,torso,head,hair};
  scene.add(group);
  return group;
 }
 
 const player=makePlayer();
-player.position.set(0,0,3);
+player.position.set(0,0,4);
+
+const board=new THREE.Mesh(
+ new THREE.BoxGeometry(1.05,0.13,1.65),
+ mat(0x38bdf8,0.35)
+);
+board.position.set(0,0.12,4);
+scene.add(board);
 
 let lane=1;
 let objects=[];
 let active=false;
 let gameOver=false;
 let lastSpawn=0;
-let speed=13;
-let collected=0;
+let speed=16;
+let coins=0;
+let score=0;
 let jumpUntil=0;
 let slideUntil=0;
 let graceUntil=0;
@@ -242,11 +283,13 @@ function formatTime(ms){
  return String(Math.floor(t/600)).padStart(2,'0')+':'+
  String(Math.floor((t%600)/10)).padStart(2,'0')+'.'+(t%10);
 }
+
 function updateTimer(){
  let value=elapsed;
  if(timerRunning)value+=performance.now()-timerStart;
  document.getElementById('timer').textContent=formatTime(value);
 }
+
 function updateBest(){
  document.getElementById('bestTime').textContent=formatTime(best);
 }
@@ -255,32 +298,51 @@ updateBest();
 function makeObstacle(type,laneIndex,z){
  const group=new THREE.Group();
  let mesh;
+
  if(type==='coin'){
   mesh=new THREE.Mesh(
-   new THREE.TorusGeometry(0.48,0.13,12,24),
+   new THREE.TorusGeometry(0.48,0.14,14,28),
    new THREE.MeshStandardMaterial({color:0xffd700,metalness:0.7,roughness:0.2})
   );
   mesh.position.y=1.3;
  }else if(type==='train'){
-  mesh=new THREE.Mesh(new THREE.BoxGeometry(2.1,3.8,7),material(0xdc2626));
+  mesh=new THREE.Mesh(
+   new THREE.BoxGeometry(2.2,3.8,7),
+   mat(0xdc2626)
+  );
   mesh.position.y=1.9;
-  const windowMesh=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.1,0.08),material(0x93c5fd));
-  windowMesh.position.set(0,2.4,3.55);
-  group.add(windowMesh);
+
+  const window1=new THREE.Mesh(
+   new THREE.BoxGeometry(1.5,1.1,0.08),
+   mat(0x93c5fd,0.2)
+  );
+  window1.position.set(0,2.4,3.55);
+  group.add(window1);
+ }else if(type==='barrier'){
+  mesh=new THREE.Mesh(
+   new THREE.BoxGeometry(2,0.3,1),
+   mat(0xf97316)
+  );
+  mesh.position.y=1.65;
  }else{
-  mesh=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.4,1.1),material(0xf97316));
+  mesh=new THREE.Mesh(
+   new THREE.BoxGeometry(1.8,1.4,1.1),
+   mat(0xef4444)
+  );
   mesh.position.y=0.7;
  }
+
+ mesh.castShadow=true;
  group.add(mesh);
  group.position.set(laneX[laneIndex],0,z);
  scene.add(group);
- objects.push({group,type,lane:laneIndex,z,mesh});
+ objects.push({group,type,lane:laneIndex,z,hit:false});
 }
 
 function spawn(){
  const laneIndex=Math.floor(Math.random()*3);
  const r=Math.random();
- const type=r<0.42?'coin':r<0.75?'block':'train';
+ const type=r<0.42?'coin':r<0.65?'block':r<0.83?'barrier':'train';
  makeObstacle(type,laneIndex,-65);
 }
 
@@ -288,13 +350,15 @@ function move(dir){
  if(!active)return;
  lane=Math.max(0,Math.min(2,lane+dir));
 }
+
 function jump(){
  if(!active)return;
- jumpUntil=performance.now()+750;
+ jumpUntil=performance.now()+800;
 }
+
 function slide(){
  if(!active)return;
- slideUntil=performance.now()+650;
+ slideUntil=performance.now()+700;
 }
 
 function stopTimerOnCoin(){
@@ -317,22 +381,25 @@ function startGame(){
  objects.forEach(o=>scene.remove(o.group));
  objects=[];
  lane=1;
- collected=0;
- speed=13;
+ coins=0;
+ score=0;
+ speed=16;
  active=true;
  gameOver=false;
  jumpUntil=0;
  slideUntil=0;
- graceUntil=performance.now()+1300;
+ graceUntil=performance.now()+1400;
  elapsed=0;
  coinStopped=false;
  timerRunning=true;
  timerStart=performance.now();
- player.position.set(0,0,3);
- document.getElementById('collected').textContent='0';
- document.getElementById('message').textContent='Corre, salta e evita os comboios!';
+ lastSpawn=performance.now();
+ player.position.set(0,0,4);
+ document.getElementById('coins').textContent='0';
+ document.getElementById('score').textContent='0';
+ document.getElementById('message').textContent='Corre, salta e evita os obstáculos!';
  document.getElementById('timerStatus').textContent='A contar...';
- document.getElementById('reviveButton').style.display='none';
+ document.getElementById('gameOver').style.display='none';
  updateTimer();
 }
 
@@ -340,9 +407,12 @@ function endGame(){
  active=false;
  gameOver=true;
  timerRunning=false;
- document.getElementById('message').textContent='Fim da corrida! Podes reviver.';
- document.getElementById('timerStatus').textContent=coinStopped?'O tempo já estava parado.':'Pausado até reviveres.';
- document.getElementById('reviveButton').style.display='inline-block';
+ document.getElementById('finalScore').textContent=score;
+ document.getElementById('finalCoins').textContent=coins;
+ document.getElementById('gameOver').style.display='flex';
+ document.getElementById('message').textContent='A corrida terminou!';
+ document.getElementById('timerStatus').textContent=
+  coinStopped?'O tempo já estava parado.':'Pausado até voltares a jogar.';
 }
 
 function revive(){
@@ -355,72 +425,26 @@ function revive(){
   timerStart=performance.now();
   document.getElementById('timerStatus').textContent='A contar novamente depois de reviver.';
  }
+ document.getElementById('gameOver').style.display='none';
  document.getElementById('message').textContent='Continuaste a corrida!';
- document.getElementById('reviveButton').style.display='none';
 }
 
-function animate(now){
- requestAnimationFrame(animate);
- const dt=Math.min((now-(animate.last||now))/1000,0.04);
- animate.last=now;
-
- if(active){
-  if(now-lastSpawn>850){
-   spawn();
-   lastSpawn=now;
-  }
-  speed=Math.min(speed+dt*0.12,24);
-
-  const targetX=laneX[lane];
-  player.position.x+=(targetX-player.position.x)*Math.min(1,dt*12);
-
-  const jumping=now<jumpUntil;
-  const sliding=now<slideUntil;
-  player.position.y=jumping?Math.sin((jumpUntil-now)/750*Math.PI)*2.1:0;
-  player.scale.y=sliding?0.55:1;
-  player.userData.arms.forEach((a,i)=>a.rotation.z=Math.sin(now/100+i*Math.PI)*0.25);
-
-  for(let o of objects){
-   o.z+=speed*dt;
-   o.group.position.z=o.z;
-   if(o.type==='coin')o.group.rotation.y+=dt*3;
-
-   if(Math.abs(o.z-3)<1.1 && o.lane===lane && now>graceUntil){
-    if(o.type==='coin'){
-     collected++;
-     document.getElementById('collected').textContent=collected;
-     stopTimerOnCoin();
-     o.z=100;
-    }else if(o.type==='block' && !jumping){
-     endGame();break;
-    }else if(o.type==='train'){
-     endGame();break;
-    }
-   }
-  }
-
-  objects=objects.filter(o=>{
-   if(o.z>12){
-    scene.remove(o.group);
-    return false;
-   }
-   return true;
-  });
-
-  sleepers.forEach(s=>{
-   s.position.z+=speed*dt;
-   if(s.position.z>8)s.position.z=-125;
-  });
-  buildings.forEach(b=>{
-   b.position.z+=speed*dt*0.65;
-   if(b.position.z>15)b.position.z=-115;
-  });
- }
-
- updateTimer();
- renderer.render(scene,camera);
+function changeAppearance(){
+ const choice=document.getElementById('character').value;
+ const colors={
+  runner:0x2563eb,ninja:0x111827,robot:0x94a3b8,
+  astronaut:0xf8fafc,fox:0xea580c
+ };
+ player.userData.torso.material=mat(colors[choice]);
+ const boardColors={
+  classic:0x64748b,electric:0x38bdf8,fire:0xef4444,
+  rainbow:0xa855f7,space:0x312e81
+ };
+ board.material=mat(boardColors[document.getElementById('skate').value]);
 }
-requestAnimationFrame(animate);
+
+document.getElementById('character').addEventListener('change',changeAppearance);
+document.getElementById('skate').addEventListener('change',changeAppearance);
 
 document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);
@@ -430,11 +454,12 @@ document.addEventListener('keydown',e=>{
 });
 
 let touchX=0,touchY=0;
-container.addEventListener('touchstart',e=>{
+game.addEventListener('touchstart',e=>{
  touchX=e.touches[0].clientX;
  touchY=e.touches[0].clientY;
 },{passive:true});
-container.addEventListener('touchend',e=>{
+
+game.addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].clientX-touchX;
  const dy=e.changedTouches[0].clientY-touchY;
  if(Math.abs(dx)>Math.abs(dy)){
@@ -444,20 +469,97 @@ container.addEventListener('touchend',e=>{
  }
 },{passive:true});
 
-document.getElementById('character').addEventListener('change',()=>{
- const choice=document.getElementById('character').value;
- const colors={runner:0x2563eb,ninja:0x111827,robot:0x94a3b8,astronaut:0xf8fafc,fox:0xea580c};
- player.children[0].material=material(colors[choice]);
-});
-document.getElementById('skate').addEventListener('change',()=>{
- const colors={classic:0x64748b,electric:0x38bdf8,fire:0xef4444,rainbow:0xa855f7,space:0x312e81};
- player.children[0].material=material(colors[document.getElementById('skate').value]);
-});
+function animate(now){
+ requestAnimationFrame(animate);
+ const dt=Math.min((now-(animate.last||now))/1000,0.04);
+ animate.last=now;
+
+ if(active){
+  if(now-lastSpawn>1050){
+   spawn();
+   lastSpawn=now;
+  }
+
+  speed=Math.min(speed+dt*0.18,25);
+  score+=Math.floor(speed*dt*2);
+  document.getElementById('score').textContent=score;
+
+  player.position.x+=(laneX[lane]-player.position.x)*Math.min(1,dt*12);
+  board.position.x=player.position.x;
+
+  const jumping=now<jumpUntil;
+  const sliding=now<slideUntil;
+
+  player.position.y=jumping?Math.sin((jumpUntil-now)/800*Math.PI)*2.1:0;
+  player.scale.y=sliding?0.55:1;
+  board.visible=sliding || document.getElementById('skate').value!=='classic';
+
+  player.userData.arms.forEach((a,i)=>{
+   a.rotation.z=Math.sin(now/100+i*Math.PI)*0.45;
+  });
+  player.userData.legs.forEach((l,i)=>{
+   l.rotation.x=Math.sin(now/100+i*Math.PI)*0.65;
+  });
+
+  for(const o of objects){
+   o.z+=speed*dt;
+   o.group.position.z=o.z;
+   if(o.type==='coin')o.group.rotation.y+=dt*3;
+
+   if(!o.hit && Math.abs(o.z-4)<1.15 && o.lane===lane && now>graceUntil){
+    if(o.type==='coin'){
+     o.hit=true;
+     coins++;
+     document.getElementById('coins').textContent=coins;
+     stopTimerOnCoin();
+    }else if(o.type==='block' && !jumping){
+     o.hit=true;
+     endGame();
+     break;
+    }else if(o.type==='barrier' && !sliding){
+     o.hit=true;
+     endGame();
+     break;
+    }else if(o.type==='train'){
+     o.hit=true;
+     endGame();
+     break;
+    }
+   }
+  }
+
+  objects=objects.filter(o=>{
+   if(o.z>12 || o.hit){
+    scene.remove(o.group);
+    return false;
+   }
+   return true;
+  });
+
+  sleepers.forEach(s=>{
+   s.position.z+=speed*dt;
+   if(s.position.z>10)s.position.z=-135;
+  });
+
+  rails.forEach(r=>{
+   // Os carris acompanham a corrida através do cenário.
+  });
+
+  buildings.forEach(b=>{
+   b.position.z+=speed*dt*0.65;
+   if(b.position.z>15)b.position.z=-125;
+  });
+ }
+
+ updateTimer();
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
 
 window.addEventListener('resize',()=>{
- camera.aspect=container.clientWidth/480;
+ camera.aspect=game.clientWidth/500;
  camera.updateProjectionMatrix();
- renderer.setSize(container.clientWidth,480);
+ renderer.setSize(game.clientWidth,500);
 });
 </script>
 </body>
