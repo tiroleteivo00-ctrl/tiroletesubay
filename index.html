@@ -3,375 +3,421 @@
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="d2rtrjx0jrTIFrBC92tz1j1iYO82DeXtADLcWIkzRnY" />
-
-<title>TiroleteSubay - Jogar Online</title>
-<meta name="description" content="TiroleteSubay - Joga, bate recordes e sobe no ranking mundial!">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="d2rtrjx0jrTIFrBC92tz1j1iYO82DeXtADLcWIkzRnY">
+<title>TiroleteSubay Runner</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: white;
-}
-
-header {
-    background: #172554;
-    padding: 25px 15px;
-    text-align: center;
-    border-bottom: 3px solid #facc15;
-}
-
-header h1 {
-    font-size: 36px;
-    letter-spacing: 3px;
-}
-
-header p {
-    color: #bfdbfe;
-    margin-top: 8px;
-}
-
-.hero {
-    text-align: center;
-    padding: 45px 20px;
-}
-
-.hero h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #cbd5e1;
-    margin-bottom: 22px;
-}
-
-.play-button, button {
-    background: #facc15;
-    color: #172554;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 9px;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-section {
-    max-width: 950px;
-    margin: auto;
-    padding: 25px 20px;
-    text-align: center;
-}
-
-.game-screen, .panel {
-    background: #1e293b;
-    border: 2px solid #facc15;
-    border-radius: 15px;
-    padding: 28px 20px;
-    margin-top: 18px;
-}
-
-.game-screen p, .panel p {
-    color: #cbd5e1;
-    margin-top: 12px;
-}
-
-#timer {
-    font-size: 48px;
-    color: #facc15;
-    font-weight: bold;
-    margin: 20px;
-}
-
-input {
-    padding: 12px;
-    border-radius: 8px;
-    border: none;
-    width: 100%;
-    max-width: 280px;
-    margin: 10px 0;
-    font-size: 16px;
-}
-
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-button.secondary {
-    background: #334155;
-    color: white;
-    border: 1px solid #64748b;
-}
-
-#status {
-    color: #facc15;
-    font-weight: bold;
-    min-height: 22px;
-}
-
-#ranking {
-    margin-top: 20px;
-    text-align: left;
-}
-
-.rank-item {
-    background: #334155;
-    padding: 13px;
-    border-radius: 8px;
-    margin: 8px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #94a3b8;
-    margin-top: 25px;
-}
-
-.note {
-    font-size: 13px;
-    color: #94a3b8;
-    line-height: 1.5;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f172a;color:white;font-family:Arial,sans-serif}
+header{background:#172554;text-align:center;padding:22px;border-bottom:3px solid #facc15}
+header h1{letter-spacing:3px;font-size:30px}
+header p{color:#bfdbfe;margin-top:7px}
+section{max-width:950px;margin:auto;padding:22px 15px;text-align:center}
+h2{margin-bottom:15px}
+.panel{background:#1e293b;border:1px solid #475569;border-radius:14px;padding:18px;margin-top:12px}
+button,select,input{padding:12px;border:0;border-radius:8px;font-size:15px}
+button{background:#facc15;color:#172554;font-weight:bold;cursor:pointer;margin:5px}
+button.dark{background:#334155;color:white}
+select,input{background:#e2e8f0;color:#0f172a;margin:5px}
+#gameCanvas{display:block;width:100%;height:auto;background:#111827;border:3px solid #facc15;border-radius:12px}
+#timer{font-size:38px;color:#facc15;font-weight:bold;margin:8px}
+.stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:12px}
+.stats strong{color:#facc15}
+.controls{display:flex;justify-content:center;gap:15px;margin-top:12px}
+.controls button{font-size:22px;min-width:75px}
+.note{font-size:13px;color:#94a3b8;line-height:1.5;margin-top:12px}
+#message{color:#facc15;min-height:24px;margin:10px}
+.rank{display:flex;justify-content:space-between;background:#334155;padding:12px;border-radius:8px;margin:7px 0}
+footer{text-align:center;padding:25px;color:#94a3b8}
 </style>
 </head>
 
 <body>
-
 <header>
-    <h1>TIROLETSUBAY</h1>
-    <p>RUN • PLAY • ENJOY</p>
+<h1>TIROLETSUBAY</h1>
+<p>RUN • PLAY • ENJOY</p>
 </header>
 
-<div class="hero">
-    <h2>ESTÁS PRONTO PARA JOGAR?</h2>
-    <p>Joga, supera os teus limites e conquista o primeiro lugar!</p>
-    <a href="#jogo" class="play-button">JOGAR AGORA</a>
+<section>
+<h2>ESCOLHE A TUA PERSONAGEM</h2>
+<div class="panel">
+<label>Personagem:
+<select id="character">
+<option value="🏃">Corredor</option>
+<option value="🥷">Ninja</option>
+<option value="🤖">Robot</option>
+<option value="🧑‍🚀">Astronauta</option>
+<option value="🦊">Raposa</option>
+</select>
+</label>
+<br>
+<label>Skate:
+<select id="skate">
+<option value="🛹">Skate clássico</option>
+<option value="⚡">Skate elétrico</option>
+<option value="🔥">Skate de fogo</option>
+<option value="🌈">Skate arco-íris</option>
+<option value="🚀">Skate espacial</option>
+</select>
+</label>
+<p class="note">Todas as opções desta versão estão desbloqueadas.</p>
+</div>
+</section>
+
+<section>
+<h2>🎮 TIROLETSUBAY RUNNER</h2>
+<div class="panel">
+<div class="stats">
+<div>Moedas: <strong>∞</strong></div>
+<div>Chaves: <strong>∞</strong></div>
+<div>Moedas apanhadas: <strong id="collected">0</strong></div>
 </div>
 
-<section id="jogo">
-    <h2>🎮 ÁREA DO JOGO</h2>
+<canvas id="gameCanvas" width="900" height="500"></canvas>
+<div id="message">Carrega em NOVA PARTIDA para começar!</div>
 
-    <div class="game-screen">
-        <h3>SUBWAY SURFERS ENHANCED EDITION</h3>
-        <p>O jogo será integrado aqui quando tivermos acesso autorizado.</p>
-        <p class="note">A integração do jogo e a deteção automática das moedas ainda estão pendentes.</p>
-    </div>
+<div class="controls">
+<button class="dark" onclick="move(-1)">⬅️</button>
+<button onclick="startGame()">NOVA PARTIDA</button>
+<button class="dark" onclick="move(1)">➡️</button>
+</div>
+
+<div id="reviveArea" style="display:none">
+<button onclick="revive()">REVIVER</button>
+</div>
+
+<p class="note">
+Computador: usa as setas esquerda e direita.<br>
+Telemóvel: usa os botões ou desliza para os lados.
+</p>
+</div>
 </section>
 
 <section>
-    <h2>⏱️ TEMPORIZADOR</h2>
-
-    <div class="panel">
-        <p>Tempo sem apanhar moedas</p>
-        <div id="timer">00:00.0</div>
-        <p id="status">À espera de começar uma demonstração.</p>
-
-        <div class="buttons">
-            <button onclick="startGame()">NOVA PARTIDA</button>
-            <button class="secondary" onclick="revive()">REVIVER</button>
-            <button class="secondary" onclick="collectCoin()">APANHAR MOEDA</button>
-        </div>
-
-        <p class="note">
-            Demonstração: usa os botões para testar as regras.
-            Morrer e reviver não reinicia o tempo.
-        </p>
-    </div>
+<h2>⏱️ TEMPORIZADOR</h2>
+<div class="panel">
+<p>Tempo até à primeira moeda</p>
+<div id="timer">00:00.0</div>
+<p id="timerStatus">À espera da partida.</p>
+<p class="note">O tempo não volta a zero quando revives. Para ao apanhares a primeira moeda.</p>
+</div>
 </section>
 
 <section>
-    <h2>🏆 O MEU RECORDE</h2>
-    <div class="panel">
-        <div id="bestTime">00:00.0</div>
-        <p>Melhor tempo guardado neste dispositivo.</p>
-    </div>
+<h2>🏆 O MEU RECORDE</h2>
+<div class="panel">
+<div id="bestTime" style="font-size:32px;color:#facc15">00:00.0</div>
+<p>Melhor tempo sem apanhar moedas.</p>
+</div>
 </section>
 
 <section>
-    <h2>🌍 TIROLETSUBAY GLOBAL RANKING</h2>
-
-    <div class="panel">
-        <input id="nickname" maxlength="16" placeholder="Escolhe o teu nickname">
-        <br>
-        <button onclick="saveNickname()">GUARDAR NOME</button>
-        <div id="ranking">
-            <p>Ainda não existem resultados.</p>
-        </div>
-        <p class="note">
-            Por enquanto, os resultados são guardados neste dispositivo.
-            Um ranking mundial partilhado exige uma base de dados online.
-        </p>
-    </div>
+<h2>🌍 TIROLETSUBAY GLOBAL RANKING</h2>
+<div class="panel">
+<input id="nickname" maxlength="16" placeholder="O teu nickname">
+<button onclick="saveNickname()">GUARDAR NOME</button>
+<div id="ranking"></div>
+<p class="note">Esta versão guarda os resultados neste dispositivo. Para um ranking mundial partilhado, será necessária uma base de dados online.</p>
+</div>
 </section>
 
-<footer>
-    © 2026 TiroleteSubay — RUN • PLAY • ENJOY
-</footer>
+<footer>© 2026 TiroleteSubay • RUN • PLAY • ENJOY</footer>
 
 <script>
-let startTime = null;
-let elapsed = 0;
-let running = false;
-let finished = false;
-let timerInterval = null;
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
 
-let best = Number(localStorage.getItem("tiroleteBest") || 0);
-let nickname = localStorage.getItem("tiroleteNickname") || "";
+const lanes = [330, 450, 570];
+let lane = 1;
+let objects = [];
+let active = false;
+let gameOver = false;
+let lastSpawn = 0;
+let lastFrame = 0;
+let speed = 0.00032;
+let collected = 0;
+let graceUntil = 0;
+
+let timerStart = 0;
+let elapsed = 0;
+let timerRunning = false;
+let coinStopped = false;
+
+let nickname = localStorage.getItem("tsNickname") || "";
+let best = Number(localStorage.getItem("tsBest") || 0);
 
 document.getElementById("nickname").value = nickname;
-
-function formatTime(ms) {
-    let tenths = Math.floor(ms / 100);
-    let minutes = Math.floor(tenths / 600);
-    let seconds = Math.floor((tenths % 600) / 10);
-    let decimal = tenths % 10;
-
-    return String(minutes).padStart(2, "0") + ":" +
-           String(seconds).padStart(2, "0") + "." + decimal;
-}
-
-function updateTimer() {
-    let current = elapsed;
-
-    if (running) {
-        current += Date.now() - startTime;
-    }
-
-    document.getElementById("timer").textContent =
-        formatTime(current);
-}
-
-function startGame() {
-    clearInterval(timerInterval);
-
-    elapsed = 0;
-    startTime = Date.now();
-    running = true;
-    finished = false;
-
-    document.getElementById("status").textContent =
-        "Partida iniciada! Boa sorte!";
-
-    updateTimer();
-    timerInterval = setInterval(updateTimer, 100);
-}
-
-function revive() {
-    if (!running || finished) return;
-
-    elapsed += Date.now() - startTime;
-    startTime = Date.now();
-
-    document.getElementById("status").textContent =
-        "Revives-te! O temporizador continua.";
-
-    updateTimer();
-}
-
-function collectCoin() {
-    if (!running || finished) return;
-
-    elapsed += Date.now() - startTime;
-    running = false;
-    finished = true;
-
-    clearInterval(timerInterval);
-
-    document.getElementById("status").textContent =
-        "Apanhaste uma moeda! Tempo parado.";
-
-    updateTimer();
-    saveResult(elapsed);
-}
-
-function saveNickname() {
-    let name = document.getElementById("nickname").value.trim();
-
-    if (!name) {
-        alert("Escreve um nickname primeiro!");
-        return;
-    }
-
-    nickname = name;
-    localStorage.setItem("tiroleteNickname", nickname);
-    showRanking();
-}
-
-function saveResult(time) {
-    if (!nickname) {
-        document.getElementById("status").textContent +=
-            " Escolhe um nickname para guardar o resultado.";
-        return;
-    }
-
-    if (time > best) {
-        best = time;
-        localStorage.setItem("tiroleteBest", best);
-        document.getElementById("bestTime").textContent =
-            formatTime(best);
-    }
-
-    let results = JSON.parse(
-        localStorage.getItem("tiroleteResults") || "[]"
-    );
-
-    results.push({ name: nickname, time: time });
-    results.sort((a, b) => b.time - a.time);
-    results = results.slice(0, 10);
-
-    localStorage.setItem("tiroleteResults", JSON.stringify(results));
-    showRanking();
-}
-
-function showRanking() {
-    let results = JSON.parse(
-        localStorage.getItem("tiroleteResults") || "[]"
-    );
-
-    let area = document.getElementById("ranking");
-
-    if (results.length === 0) {
-        area.innerHTML = "<p>Ainda não existem resultados.</p>";
-        return;
-    }
-
-    area.innerHTML = results.map((item, index) => {
-        let medal = ["🥇", "🥈", "🥉"][index] || (index + 1) + "º";
-
-        let row = document.createElement("div");
-        row.className = "rank-item";
-
-        let left = document.createElement("span");
-        left.textContent = medal + " " + item.name;
-
-        let right = document.createElement("strong");
-        right.textContent = formatTime(item.time);
-
-        row.append(left, right);
-        return row.outerHTML;
-    }).join("");
-}
-
 document.getElementById("bestTime").textContent = formatTime(best);
-showRanking();
-</script>
 
+function formatTime(ms){
+  let t = Math.floor(ms / 100);
+  let min = Math.floor(t / 600);
+  let sec = Math.floor((t % 600) / 10);
+  let dec = t % 10;
+  return String(min).padStart(2,"0")+":"+
+         String(sec).padStart(2,"0")+"."+dec;
+}
+
+function updateTimer(){
+  let value = elapsed;
+  if(timerRunning) value += performance.now()-timerStart;
+  document.getElementById("timer").textContent = formatTime(value);
+}
+
+function startGame(){
+  lane = 1;
+  objects = [];
+  collected = 0;
+  speed = 0.00032;
+  active = true;
+  gameOver = false;
+  lastSpawn = performance.now();
+  elapsed = 0;
+  coinStopped = false;
+  timerRunning = true;
+  timerStart = performance.now();
+  graceUntil = performance.now()+1000;
+
+  document.getElementById("collected").textContent = "0";
+  document.getElementById("message").textContent = "Corre e evita os obstáculos!";
+  document.getElementById("timerStatus").textContent = "A contar...";
+  document.getElementById("reviveArea").style.display = "none";
+  updateTimer();
+}
+
+function move(direction){
+  if(!active || gameOver) return;
+  lane = Math.max(0,Math.min(2,lane+direction));
+}
+
+function revive(){
+  if(!gameOver) return;
+  gameOver = false;
+  active = true;
+  graceUntil = performance.now()+1600;
+  document.getElementById("message").textContent = "Continuaste a corrida!";
+  document.getElementById("reviveArea").style.display = "none";
+  if(!coinStopped){
+    timerRunning = true;
+    timerStart = performance.now();
+    document.getElementById("timerStatus").textContent = "A contar novamente depois de reviver.";
+  }
+}
+
+function stopTimerOnCoin(){
+  if(coinStopped) return;
+  if(timerRunning){
+    elapsed += performance.now()-timerStart;
+    timerRunning = false;
+  }
+  coinStopped = true;
+  document.getElementById("timerStatus").textContent = "Parado: apanhaste a primeira moeda!";
+  updateTimer();
+  if(elapsed > best){
+    best = elapsed;
+    localStorage.setItem("tsBest",best);
+    document.getElementById("bestTime").textContent = formatTime(best);
+  }
+  saveResult();
+}
+
+function saveNickname(){
+  const name = document.getElementById("nickname").value.trim();
+  if(!name){alert("Escreve primeiro um nickname.");return;}
+  nickname = name;
+  localStorage.setItem("tsNickname",nickname);
+  showRanking();
+}
+
+function saveResult(){
+  if(!nickname) return;
+  let results = JSON.parse(localStorage.getItem("tsResults")||"[]");
+  results.push({name:nickname,time:elapsed});
+  results.sort((a,b)=>b.time-a.time);
+  results = results.slice(0,10);
+  localStorage.setItem("tsResults",JSON.stringify(results));
+  showRanking();
+}
+
+function showRanking(){
+  const area = document.getElementById("ranking");
+  const results = JSON.parse(localStorage.getItem("tsResults")||"[]");
+  area.textContent = "";
+  if(!results.length){
+    area.textContent = "Ainda não existem resultados.";
+    return;
+  }
+  results.forEach((item,index)=>{
+    const row = document.createElement("div");
+    row.className = "rank";
+    const left = document.createElement("span");
+    left.textContent = ["🥇","🥈","🥉"][index] || (index+1)+"º";
+    left.textContent += " "+item.name;
+    const right = document.createElement("strong");
+    right.textContent = formatTime(item.time);
+    row.append(left,right);
+    area.appendChild(row);
+  });
+}
+
+function spawnObject(){
+  const type = Math.random()<0.58 ? "coin" : "block";
+  objects.push({
+    lane:Math.floor(Math.random()*3),
+    z:0,
+    type:type
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,900,500);
+
+  // Céu e fundo
+  const sky = ctx.createLinearGradient(0,0,0,500);
+  sky.addColorStop(0,"#172554");
+  sky.addColorStop(1,"#0f172a");
+  ctx.fillStyle=sky;
+  ctx.fillRect(0,0,900,500);
+
+  // Pista
+  ctx.fillStyle="#334155";
+  ctx.beginPath();
+  ctx.moveTo(260,80);
+  ctx.lineTo(640,80);
+  ctx.lineTo(820,500);
+  ctx.lineTo(80,500);
+  ctx.closePath();
+  ctx.fill();
+
+  // Linhas da pista
+  ctx.strokeStyle="#facc15";
+  ctx.lineWidth=4;
+  for(let i=0;i<4;i++){
+    let xTop=260+i*126.7;
+    let xBottom=80+i*246.7;
+    ctx.beginPath();
+    ctx.moveTo(xTop,80);
+    ctx.lineTo(xBottom,500);
+    ctx.stroke();
+  }
+
+  // Objetos
+  objects.forEach(o=>{
+    const y=100+o.z*340;
+    const x=lanes[o.lane];
+    const size=18+o.z*22;
+    if(o.type==="coin"){
+      ctx.fillStyle="#facc15";
+      ctx.beginPath();
+      ctx.arc(x,y,size,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle="#fff7ae";
+      ctx.beginPath();
+      ctx.arc(x,y,size*0.55,0,Math.PI*2);
+      ctx.fill();
+    }else{
+      ctx.fillStyle="#ef4444";
+      ctx.fillRect(x-size,y-size,size*2,size*2);
+      ctx.fillStyle="#fecaca";
+      ctx.fillRect(x-size/2,y-size/2,size,size/3);
+    }
+  });
+
+  // Personagem
+  const character=document.getElementById("character").value;
+  const skate=document.getElementById("skate").value;
+  ctx.font="48px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(skate,lanes[lane],440);
+  ctx.font="55px Arial";
+  ctx.fillText(character,lanes[lane],405);
+
+  if(!active && !gameOver){
+    ctx.fillStyle="rgba(0,0,0,.45)";
+    ctx.fillRect(0,0,900,500);
+    ctx.fillStyle="white";
+    ctx.font="bold 34px Arial";
+    ctx.fillText("TIROLETSUBAY RUNNER",450,220);
+    ctx.font="22px Arial";
+    ctx.fillText("Carrega em NOVA PARTIDA",450,265);
+  }
+
+  if(gameOver){
+    ctx.fillStyle="rgba(0,0,0,.55)";
+    ctx.fillRect(0,0,900,500);
+    ctx.fillStyle="#facc15";
+    ctx.font="bold 48px Arial";
+    ctx.fillText("FIM DA CORRIDA",450,230);
+    ctx.fillStyle="white";
+    ctx.font="22px Arial";
+    ctx.fillText("Podes reviver ou começar uma nova partida",450,275);
+  }
+}
+
+function endGame(){
+  active=false;
+  gameOver=true;
+  timerRunning=false;
+  document.getElementById("message").textContent =
+    "Bates-te num obstáculo. Podes reviver sem perder o tempo!";
+  document.getElementById("reviveArea").style.display="block";
+  document.getElementById("timerStatus").textContent =
+    coinStopped ? "O tempo já estava parado na primeira moeda." :
+    "Pausado até voltares a jogar.";
+}
+
+function loop(now){
+  const dt=Math.min(now-lastFrame,40);
+  lastFrame=now;
+
+  if(active){
+    if(now-lastSpawn>850){
+      spawnObject();
+      lastSpawn=now;
+    }
+
+    speed=Math.min(speed+0.000000012*dt,0.00065);
+
+    objects.forEach(o=>{
+      o.z+=speed*dt;
+      if(o.z>0.88 && o.z<0.98 && o.lane===lane && now>graceUntil){
+        if(o.type==="block"){
+          endGame();
+        }else if(o.type==="coin"){
+          o.z=1.2;
+          collected++;
+          document.getElementById("collected").textContent=collected;
+          stopTimerOnCoin();
+        }
+      }
+    });
+
+    objects=objects.filter(o=>o.z<1.15);
+  }
+
+  updateTimer();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft" || e.key==="a") move(-1);
+  if(e.key==="ArrowRight" || e.key==="d") move(1);
+});
+
+let touchStart=0;
+canvas.addEventListener("touchstart",e=>{
+  touchStart=e.touches[0].clientX;
+},{passive:true});
+
+canvas.addEventListener("touchend",e=>{
+  const delta=e.changedTouches[0].clientX-touchStart;
+  if(Math.abs(delta)>25) move(delta>0?1:-1);
+},{passive:true});
+
+showRanking();
+requestAnimationFrame(loop);
+</script>
 </body>
 </html>
