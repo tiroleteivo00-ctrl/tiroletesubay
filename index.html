@@ -8,124 +8,103 @@
 <title>TiroleteSubay 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0f172a;color:white;font-family:Arial;text-align:center}
-header{background:#172554;padding:22px;border-bottom:3px solid #facc15}
-header h1{letter-spacing:3px}
-header p{color:#bfdbfe}
-section{max-width:1000px;margin:auto;padding:18px 12px}
-.panel{background:#1e293b;border:1px solid #475569;border-radius:14px;padding:16px;margin-top:12px}
-select,button{padding:12px;border:0;border-radius:8px;margin:5px;font-size:15px}
-select{background:#e2e8f0;color:#0f172a}
-button{background:#facc15;color:#172554;font-weight:bold;cursor:pointer}
-button.dark{background:#334155;color:white}
-.stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:12px}
-.stats strong{color:#facc15}
-#game{position:relative;width:100%;height:500px;overflow:hidden;border:3px solid #facc15;border-radius:12px;background:#111827}
+body{margin:0;background:#101b35;color:white;font-family:Arial;text-align:center}
+header{background:#123d70;padding:15px;border-bottom:4px solid #ffd400}
+h1{margin:5px;letter-spacing:3px}
+main{max-width:1000px;margin:auto;padding:12px}
+.panel{background:#1d3153;padding:14px;border-radius:14px;margin:12px 0}
+#game{height:510px;position:relative;overflow:hidden;border:3px solid #ffd400;border-radius:12px;background:#87ceeb}
 #game canvas{display:block;width:100%;height:100%}
-#message{color:#facc15;min-height:25px;margin:10px}
-#timer{font-size:38px;color:#facc15;font-weight:bold;margin:8px}
-.note{font-size:13px;color:#94a3b8;line-height:1.5;margin-top:12px}
-.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.controls button{min-width:65px;font-size:18px}
-#gameOver{position:absolute;inset:0;background:#020617dd;display:none;align-items:center;justify-content:center;z-index:5}
-#gameOver .box{background:#172554;border:2px solid #facc15;border-radius:18px;padding:25px;width:min(90%,380px)}
-#gameOver h2{font-size:34px;color:#facc15}
-#gameOver p{margin:10px}
-#gameOver button{width:90%;margin-top:8px}
-footer{padding:25px;color:#94a3b8}
+button,select{border:0;border-radius:9px;padding:12px;margin:5px;font-weight:bold}
+button{background:#ffd400;color:#152747;cursor:pointer}
+.dark{background:#315176;color:white}
+.stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.stats strong{color:#ffe000}
+#message{min-height:25px;color:#ffe000}
+#timer{font-size:30px;color:#ffe000;font-weight:bold}
+#gameOver{display:none;position:absolute;inset:0;background:#07152bea;z-index:5;align-items:center;justify-content:center}
+#gameOver>div{background:#17345c;padding:25px;border:2px solid #ffd400;border-radius:15px;width:85%;max-width:350px}
+#gameOver h2{color:#ffd400}
+#skateBar{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin:10px}
+#skateFill{height:100%;width:100%;background:#20e0dc}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+.note{font-size:13px;color:#cbd5e1;line-height:1.5}
 </style>
 </head>
 <body>
-
 <header>
 <h1>TIROLETSUBAY</h1>
 <p>RUN • PLAY • ENJOY</p>
 </header>
 
-<section>
-<h2>ESCOLHE A TUA PERSONAGEM</h2>
+<main>
 <div class="panel">
-<label>Personagem:
+<h2>Escolhe o teu equipamento</h2>
 <select id="character">
-<option value="runner">Corredor</option>
-<option value="ninja">Ninja</option>
-<option value="robot">Robot</option>
-<option value="astronaut">Astronauta</option>
-<option value="fox">Raposa</option>
+<option value="blue">Corredor azul</option>
+<option value="red">Corredor vermelho</option>
+<option value="green">Corredor verde</option>
+<option value="gold">Corredor dourado</option>
 </select>
-</label>
-<br>
-<label>Skate:
-<select id="skate">
-<option value="classic">Clássico</option>
-<option value="electric">Elétrico</option>
-<option value="fire">Fogo</option>
-<option value="rainbow">Arco-íris</option>
-<option value="space">Espacial</option>
+<select id="skateChoice">
+<option value="cyan">Skate azul</option>
+<option value="red">Skate vermelho</option>
+<option value="gold">Skate dourado</option>
+<option value="purple">Skate roxo</option>
 </select>
-</label>
-<p class="note">Todas as opções estão desbloqueadas.</p>
+<p class="note">Personagens e skates disponíveis para escolher.</p>
 </div>
-</section>
 
-<section>
-<h2>🎮 TIROLETSUBAY 3D</h2>
 <div class="panel">
 <div class="stats">
 <div>Moedas: <strong>∞</strong></div>
 <div>Chaves: <strong>∞</strong></div>
 <div>Apanhadas: <strong id="coins">0</strong></div>
-<div>Pontuação: <strong id="score">0</strong></div>
+<div>Pontos: <strong id="score">0</strong></div>
 </div>
 
 <div id="game">
 <div id="gameOver">
-<div class="box">
-<h2>FIM DE JOGO</h2>
+<div>
+<h2>FIM DE JOGO!</h2>
 <p>Pontuação: <strong id="finalScore">0</strong></p>
-<p>Moedas apanhadas: <strong id="finalCoins">0</strong></p>
-<button id="reviveButton">🔑 REVIVER</button>
-<button id="againButton">JOGAR NOVAMENTE</button>
+<p>Moedas: <strong id="finalCoins">0</strong></p>
+<button id="revive">REVIVER</button>
+<button id="again">NOVA PARTIDA</button>
 </div>
 </div>
 </div>
 
-<div id="message">Carrega em NOVA PARTIDA para começar!</div>
-<div class="controls">
-<button class="dark" id="leftButton">⬅️</button>
-<button id="jumpButton">⬆️ SALTAR</button>
-<button id="slideButton">⬇️ DESLIZAR</button>
-<button class="dark" id="rightButton">➡️</button>
-</div>
-<div class="controls">
-<button id="startButton">NOVA PARTIDA</button>
-</div>
-<p class="note">
-Computador: setas para mudar de carril, espaço para saltar e seta para baixo para deslizar.<br>
-Telemóvel: desliza o dedo para os lados, para cima ou para baixo.
-</p>
-</div>
-</section>
+<p id="message">Carrega em NOVA PARTIDA para começar!</p>
 
-<section>
-<h2>⏱️ TEMPORIZADOR</h2>
+<div class="controls">
+<button class="dark" id="left">⬅️</button>
+<button id="jump">⬆️ SALTAR</button>
+<button id="slide">⬇️ DESLIZAR</button>
+<button class="dark" id="right">➡️</button>
+</div>
+<div class="controls">
+<button id="skateButton">🛹 ATIVAR SKATE</button>
+<button id="start">NOVA PARTIDA</button>
+</div>
+
+<p>Tempo do skate</p>
+<div id="skateBar"><div id="skateFill"></div></div>
+<p class="note">O skate protege contra um choque enquanto está ativo.</p>
+</div>
+
 <div class="panel">
-<p>Tempo até à primeira moeda</p>
+<h2>⏱️ Temporizador</h2>
 <div id="timer">00:00.0</div>
 <p id="timerStatus">À espera da partida.</p>
-<p class="note">Continua depois de reviver e para quando apanhares a primeira moeda.</p>
+<p class="note">O tempo para quando apanhas a primeira moeda. Reviver continua a contagem.</p>
 </div>
-</section>
 
-<section>
-<h2>🏆 O MEU RECORDE</h2>
 <div class="panel">
-<div id="bestTime" style="font-size:32px;color:#facc15">00:00.0</div>
-<p>Melhor tempo sem apanhar moedas.</p>
+<h2>🏆 Recorde</h2>
+<div id="record">00:00.0</div>
 </div>
-</section>
-
-<footer>© 2026 TiroleteSubay • RUN • PLAY • ENJOY</footer>
+</main>
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -133,275 +112,367 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $=id=>document.getElementById(id);
 const game=$('game');
 
-try {
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x87ceeb);
-scene.fog=new THREE.Fog(0x87ceeb,35,110);
+scene.background=new THREE.Color(0x82c9f5);
+scene.fog=new THREE.Fog(0x82c9f5,35,110);
 
-const camera=new THREE.PerspectiveCamera(65,game.clientWidth/game.clientHeight,0.1,150);
-camera.position.set(0,5.5,11);
+const camera=new THREE.PerspectiveCamera(65,game.clientWidth/game.clientHeight,.1,150);
+camera.position.set(0,6,12);
 camera.lookAt(0,1,-12);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(game.clientWidth,game.clientHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 game.prepend(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x526078,2));
+scene.add(new THREE.HemisphereLight(0xffffff,0x596477,2));
 const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(-8,15,8);
+sun.position.set(-5,12,8);
 scene.add(sun);
 
-const mat=(color)=>new THREE.MeshStandardMaterial({color});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x64748b));
-ground.rotation.x=-Math.PI/2;
-ground.position.y=-0.12;
-scene.add(ground);
+const material=c=>new THREE.MeshStandardMaterial({color:c});
+const lanes=[-3,0,3];
 
-const road=new THREE.Mesh(new THREE.PlaneGeometry(10,160),mat(0x303b50));
-road.rotation.x=-Math.PI/2;
-road.position.set(0,-0.05,-35);
-scene.add(road);
+const floor=new THREE.Mesh(
+ new THREE.PlaneGeometry(200,200),material(0x477b43));
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.15;
+scene.add(floor);
 
-const laneX=[-3,0,3];
-const rails=[],sleepers=[],buildings=[];
+const track=new THREE.Mesh(
+ new THREE.PlaneGeometry(10,180),material(0x414b59));
+track.rotation.x=-Math.PI/2;
+track.position.set(0,-.08,-35);
+scene.add(track);
 
-for(let i=0;i<3;i++){
-for(const side of [-1,1]){
-const rail=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.15,160),mat(0xb8c3d1));
-rail.position.set(laneX[i]+side*0.9,0.08,-35);
-scene.add(rail);
-rails.push(rail);
-}}
-
-for(let i=0;i<48;i++){
-const s=new THREE.Mesh(new THREE.BoxGeometry(9,0.14,0.4),mat(0x75452d));
-s.position.set(0,0.02,-90+i*3);
-scene.add(s);
-sleepers.push(s);
+// Carris e travessas
+for(let l=0;l<3;l++){
+ for(const side of [-.9,.9]){
+  const rail=new THREE.Mesh(new THREE.BoxGeometry(.14,.16,180),material(0xb7c4ce));
+  rail.position.set(lanes[l]+side,.08,-35);
+  scene.add(rail);
+ }
+}
+const sleepers=[];
+for(let i=0;i<55;i++){
+ const s=new THREE.Mesh(new THREE.BoxGeometry(9,.15,.4),material(0x76513b));
+ s.position.set(0,.01,-i*3);
+ scene.add(s);
+ sleepers.push(s);
 }
 
+// Edifícios da cidade
 for(const side of [-1,1]){
-for(let i=0;i<20;i++){
-const h=5+Math.random()*13;
-const b=new THREE.Mesh(new THREE.BoxGeometry(4,h,5),mat(0x475569));
-b.position.set(side*11,h/2,-80+i*7);
-scene.add(b);
-buildings.push(b);
-}}
+ for(let i=0;i<22;i++){
+  const h=5+Math.random()*12;
+  const b=new THREE.Mesh(new THREE.BoxGeometry(4,h,5),
+    material([0xf59e0b,0x2563eb,0x64748b,0xdc7545][i%4]));
+  b.position.set(side*(10+Math.random()*3),h/2,-i*7-5);
+  scene.add(b);
+ }
+}
 
-function makePlayer(){
-const group=new THREE.Group();
-const torso=new THREE.Mesh(new THREE.BoxGeometry(0.85,1.1,0.5),mat(0x2563eb));
-torso.position.y=1.5;
-group.add(torso);
-const head=new THREE.Mesh(new THREE.SphereGeometry(0.38,20,16),mat(0xffc28b));
+// Personagem
+const player=new THREE.Group();
+scene.add(player);
+
+const body=new THREE.Mesh(new THREE.BoxGeometry(.85,1.1,.5),material(0x2563eb));
+body.position.y=1.5;
+player.add(body);
+
+const head=new THREE.Mesh(new THREE.SphereGeometry(.38,20,16),material(0xffc28b));
 head.position.y=2.35;
-group.add(head);
-const arms=[],legs=[];
-for(const side of [-1,1]){
-const arm=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.85,0.25),mat(0x2563eb));
-arm.position.set(side*0.55,1.55,0);
-group.add(arm);arms.push(arm);
-const leg=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.8,0.35),mat(0x172554));
-leg.position.set(side*0.23,0.55,0);
-group.add(leg);legs.push(leg);
-}
-group.userData={torso,arms,legs};
-scene.add(group);
-return group;
-}
+player.add(head);
 
-const player=makePlayer();
+const legs=[];
+for(const side of [-1,1]){
+ const leg=new THREE.Mesh(new THREE.BoxGeometry(.3,.8,.35),material(0x172554));
+ leg.position.set(side*.23,.55,0);
+ player.add(leg);
+ legs.push(leg);
+}
 player.position.set(0,0,4);
 
-const board=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.13,1.65),mat(0x38bdf8));
-board.position.set(0,0.12,4);
+// Skate
+const board=new THREE.Group();
+const deck=new THREE.Mesh(new THREE.BoxGeometry(1.05,.14,1.7),material(0x20c7db));
+deck.position.y=.2;
+board.add(deck);
+for(const x of [-.4,.4]){
+ for(const z of [-.5,.5]){
+  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.12,12),material(0x111827));
+  wheel.rotation.z=Math.PI/2;
+  wheel.position.set(x,.05,z);
+  board.add(wheel);
+ }
+}
+board.position.set(0,0,4);
 scene.add(board);
+board.visible=false;
 
-let lane=1,objects=[],active=false,dead=false;
-let lastSpawn=0,speed=16,coins=0,score=0;
-let jumpUntil=0,slideUntil=0,graceUntil=0;
-let timerStart=0,elapsed=0,timerRunning=false,coinStopped=false;
+let lane=1,objects=[],running=false,dead=false;
+let score=0,coins=0,speed=17,lastSpawn=0;
+let jumpEnd=0,slideEnd=0;
+let skateEnd=0,skateAvailable=false;
+let timerStart=0,elapsed=0,timerRunning=false,coinFound=false;
 let best=0;
 try{best=Number(localStorage.getItem('tsBest')||0)}catch(e){}
-const formatTime=ms=>{
-const t=Math.floor(ms/100);
-return String(Math.floor(t/600)).padStart(2,'0')+':'+
-String(Math.floor((t%600)/10)).padStart(2,'0')+'.'+(t%10);
-};
-function updateTimer(){
-$('timer').textContent=formatTime(elapsed+(timerRunning?performance.now()-timerStart:0));
-}
-function updateBest(){$('bestTime').textContent=formatTime(best)}
-updateBest();
 
-function makeObstacle(type,laneIndex,z){
-const group=new THREE.Group();
-let mesh;
-if(type==='coin'){
-mesh=new THREE.Mesh(new THREE.TorusGeometry(0.48,0.14,14,28),
-new THREE.MeshStandardMaterial({color:0xffd700,metalness:0.7,roughness:0.2}));
-mesh.position.y=1.3;
-}else if(type==='train'){
-mesh=new THREE.Mesh(new THREE.BoxGeometry(2.2,3.8,7),mat(0xdc2626));
-mesh.position.y=1.9;
-}else if(type==='barrier'){
-mesh=new THREE.Mesh(new THREE.BoxGeometry(2,0.3,1),mat(0xf97316));
-mesh.position.y=1.65;
-}else{
-mesh=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.4,1.1),mat(0xef4444));
-mesh.position.y=0.7;
+function timeText(ms){
+ const t=Math.floor(ms/100);
+ return String(Math.floor(t/600)).padStart(2,'0')+':'+
+ String(Math.floor(t%600/10)).padStart(2,'0')+'.'+(t%10);
 }
-group.add(mesh);
-group.position.set(laneX[laneIndex],0,z);
-scene.add(group);
-objects.push({group,type,lane:laneIndex,z,hit:false});
+function showTimer(){
+ $('timer').textContent=timeText(elapsed+(timerRunning?performance.now()-timerStart:0));
 }
-function spawn(){
-const n=Math.floor(Math.random()*3),r=Math.random();
-makeObstacle(r<0.42?'coin':r<0.65?'block':r<0.83?'barrier':'train',n,-65);
+function updateRecord(){
+ $('record').textContent=timeText(best);
 }
-function move(dir){if(active)lane=Math.max(0,Math.min(2,lane+dir))}
-function jump(){if(active)jumpUntil=performance.now()+800}
-function slide(){if(active)slideUntil=performance.now()+700}
+updateRecord();
 
-function stopTimerOnCoin(){
-if(coinStopped)return;
-if(timerRunning){elapsed+=performance.now()-timerStart;timerRunning=false}
-coinStopped=true;
-$('timerStatus').textContent='Parado: apanhaste a primeira moeda!';
-updateTimer();
-if(elapsed>best){
-best=elapsed;
-try{localStorage.setItem('tsBest',best)}catch(e){}
-updateBest();
+function spawn(type,l,z){
+ let mesh;
+ if(type==='coin'){
+  mesh=new THREE.Mesh(new THREE.TorusGeometry(.48,.14,12,24),
+   material(0xffd700));
+  mesh.position.y=1.35;
+ }else if(type==='train'){
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(2.2,3.8,7),
+   material(0xe33b35));
+  mesh.position.y=1.9;
+  const front=new THREE.Mesh(new THREE.BoxGeometry(1.5,.8,.08),material(0x9de8ff));
+  front.position.set(0,2.1,3.54);
+  mesh.add(front);
+ }else if(type==='barrier'){
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(2,.35,1),
+   material(0xf59e0b));
+  mesh.position.y=1.5;
+ }else{
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.4,1.1),
+   material(0xef4444));
+  mesh.position.y=.7;
+ }
+ const group=new THREE.Group();
+ group.add(mesh);
+ group.position.set(lanes[l],0,z);
+ scene.add(group);
+ objects.push({group,type,l,z,hit:false});
 }
+
+function createWave(){
+ const l=Math.floor(Math.random()*3);
+ const r=Math.random();
+ if(r<.38){
+  spawn('coin',l,-65);
+  spawn('coin',l,-69);
+  spawn('coin',l,-73);
+ }else{
+  spawn(r<.62?'block':r<.82?'barrier':'train',l,-65);
+  if(Math.random()<.45){
+   const other=(l+1+Math.floor(Math.random()*2))%3;
+   spawn('coin',other,-72);
+  }
+ }
 }
+
+function move(d){
+ if(running)lane=Math.max(0,Math.min(2,lane+d));
+}
+function jump(){
+ if(running)jumpEnd=performance.now()+850;
+}
+function slide(){
+ if(running)slideEnd=performance.now()+750;
+}
+
+function activateSkate(){
+ if(!running)return;
+ if(performance.now()<skateEnd)return;
+ skateEnd=performance.now()+7000;
+ skateAvailable=true;
+ board.visible=true;
+ const colors={cyan:0x20c7db,red:0xef4444,gold:0xffd700,purple:0x9333ea};
+ deck.material=material(colors[$('skateChoice').value]);
+ $('message').textContent='Skate ativado! 🛹';
+}
+
+function stopTimer(){
+ if(coinFound)return;
+ coinFound=true;
+ if(timerRunning){
+  elapsed+=performance.now()-timerStart;
+  timerRunning=false;
+ }
+ $('timerStatus').textContent='Temporizador parado: primeira moeda apanhada!';
+ showTimer();
+ if(elapsed>best){
+  best=elapsed;
+  try{localStorage.setItem('tsBest',best)}catch(e){}
+  updateRecord();
+ }
+}
+
 function startGame(){
-objects.forEach(o=>scene.remove(o.group));
-objects=[];
-lane=1;coins=0;score=0;speed=16;
-active=true;dead=false;
-jumpUntil=0;slideUntil=0;
-graceUntil=performance.now()+1400;
-elapsed=0;coinStopped=false;
-timerRunning=true;timerStart=performance.now();
-lastSpawn=performance.now();
-player.position.set(0,0,4);
-$('coins').textContent='0';
-$('score').textContent='0';
-$('message').textContent='Corre, salta e evita os obstáculos!';
-$('timerStatus').textContent='A contar...';
-$('gameOver').style.display='none';
-updateTimer();
+ for(const o of objects)scene.remove(o.group);
+ objects=[];
+ lane=1;score=0;coins=0;speed=17;
+ running=true;dead=false;
+ jumpEnd=0;slideEnd=0;skateEnd=0;
+ board.visible=false;
+ elapsed=0;coinFound=false;
+ timerRunning=true;timerStart=performance.now();
+ lastSpawn=performance.now();
+ player.position.set(0,0,4);
+ $('coins').textContent='0';
+ $('score').textContent='0';
+ $('message').textContent='Boa sorte! Corre!';
+ $('timerStatus').textContent='A contar...';
+ $('gameOver').style.display='none';
+ $('skateFill').style.width='100%';
+ showTimer();
 }
+
 function endGame(){
-active=false;dead=true;timerRunning=false;
-$('finalScore').textContent=score;
-$('finalCoins').textContent=coins;
-$('gameOver').style.display='flex';
-$('message').textContent='A corrida terminou!';
-$('timerStatus').textContent=coinStopped?'O tempo já estava parado.':'Pausado até voltares a jogar.';
+ running=false;dead=true;
+ timerRunning=false;
+ board.visible=false;
+ $('finalScore').textContent=score;
+ $('finalCoins').textContent=coins;
+ $('gameOver').style.display='flex';
+ $('message').textContent='Fim da corrida!';
+ $('timerStatus').textContent='Temporizador em pausa.';
 }
+
 function revive(){
-if(!dead)return;
-dead=false;active=true;
-graceUntil=performance.now()+1800;
-if(!coinStopped){
-timerRunning=true;timerStart=performance.now();
-$('timerStatus').textContent='A contar novamente depois de reviver.';
+ if(!dead)return;
+ dead=false;running=true;
+ $('gameOver').style.display='none';
+ $('message').textContent='Continuaste a corrida!';
+ if(!coinFound){
+  timerRunning=true;
+  timerStart=performance.now();
+  $('timerStatus').textContent='A contar novamente!';
+ }
+ // Pequeno período de proteção ao regressar
+ graceUntil=performance.now()+1800;
 }
-$('gameOver').style.display='none';
-$('message').textContent='Continuaste a corrida!';
-}
-function changeAppearance(){
-const colors={runner:0x2563eb,ninja:0x111827,robot:0x94a3b8,astronaut:0xf8fafc,fox:0xea580c};
-player.userData.torso.material=mat(colors[$('character').value]);
-const boards={classic:0x64748b,electric:0x38bdf8,fire:0xef4444,rainbow:0xa855f7,space:0x312e81};
-board.material=mat(boards[$('skate').value]);
-}
-$('character').addEventListener('change',changeAppearance);
-$('skate').addEventListener('change',changeAppearance);
 
-/* TODOS OS BOTÕES SÃO LIGADOS AQUI */
-$('startButton').addEventListener('click',startGame);
-$('againButton').addEventListener('click',startGame);
-$('reviveButton').addEventListener('click',revive);
-$('leftButton').addEventListener('click',()=>move(-1));
-$('rightButton').addEventListener('click',()=>move(1));
-$('jumpButton').addEventListener('click',jump);
-$('slideButton').addEventListener('click',slide);
+let graceUntil=0;
 
-document.addEventListener('keydown',e=>{
-if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);
-if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);
-if(e.key==='ArrowUp'||e.key===' ')jump();
-if(e.key==='ArrowDown')slide();
+$('start').addEventListener('click',startGame);
+$('again').addEventListener('click',startGame);
+$('revive').addEventListener('click',revive);
+$('left').addEventListener('click',()=>move(-1));
+$('right').addEventListener('click',()=>move(1));
+$('jump').addEventListener('click',jump);
+$('slide').addEventListener('click',slide);
+$('skateButton').addEventListener('click',activateSkate);
+
+$('character').addEventListener('change',()=>{
+ const colors={blue:0x2563eb,red:0xdc2626,green:0x16a34a,gold:0xeab308};
+ body.material=material(colors[$('character').value]);
 });
 
-let touchX=0,touchY=0;
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);
+ if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);
+ if(e.key==='ArrowUp'||e.key===' ')jump();
+ if(e.key==='ArrowDown')slide();
+ if(e.key.toLowerCase()==='s')activateSkate();
+});
+
+let tx=0,ty=0;
 game.addEventListener('touchstart',e=>{
-touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;
+ tx=e.touches[0].clientX;ty=e.touches[0].clientY;
 },{passive:true});
 game.addEventListener('touchend',e=>{
-const dx=e.changedTouches[0].clientX-touchX;
-const dy=e.changedTouches[0].clientY-touchY;
-if(Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>25)move(dx>0?1:-1)}
-else if(Math.abs(dy)>25){if(dy<0)jump();else slide()}
+ const dx=e.changedTouches[0].clientX-tx;
+ const dy=e.changedTouches[0].clientY-ty;
+ if(Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>25)move(dx>0?1:-1)}
+ else if(Math.abs(dy)>25){if(dy<0)jump();else slide()}
 },{passive:true});
 
 function animate(now){
-requestAnimationFrame(animate);
-const dt=Math.min((now-(animate.last||now))/1000,0.04);
-animate.last=now;
-if(active){
-if(now-lastSpawn>1050){spawn();lastSpawn=now}
-speed=Math.min(speed+dt*0.18,25);
-score+=Math.floor(speed*dt*2);
-$('score').textContent=score;
-player.position.x+=(laneX[lane]-player.position.x)*Math.min(1,dt*12);
-board.position.x=player.position.x;
-const jumping=now<jumpUntil,sliding=now<slideUntil;
-player.position.y=jumping?Math.sin((jumpUntil-now)/800*Math.PI)*2.1:0;
-player.scale.y=sliding?0.55:1;
-board.visible=$('skate').value!=='classic';
-player.userData.arms.forEach((a,i)=>a.rotation.z=Math.sin(now/100+i*Math.PI)*0.45);
-player.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(now/100+i*Math.PI)*0.65);
+ requestAnimationFrame(animate);
+ const dt=Math.min((now-(animate.last||now))/1000,.04);
+ animate.last=now;
 
-for(const o of objects){
-o.z+=speed*dt;o.group.position.z=o.z;
-if(o.type==='coin')o.group.rotation.y+=dt*3;
-if(!o.hit&&Math.abs(o.z-4)<1.15&&o.lane===lane&&now>graceUntil){
-if(o.type==='coin'){
-o.hit=true;coins++;$('coins').textContent=coins;stopTimerOnCoin();
-}else if(o.type==='block'&&!jumping){o.hit=true;endGame();break}
-else if(o.type==='barrier'&&!sliding){o.hit=true;endGame();break}
-else if(o.type==='train'){o.hit=true;endGame();break}
-}
-}
-objects=objects.filter(o=>{
-if(o.z>12||o.hit){scene.remove(o.group);return false}
-return true;
-});
-sleepers.forEach(s=>{s.position.z+=speed*dt;if(s.position.z>10)s.position.z=-135});
-buildings.forEach(b=>{b.position.z+=speed*dt*0.65;if(b.position.z>15)b.position.z=-125});
-}
-updateTimer();
-renderer.render(scene,camera);
+ if(running){
+  speed=Math.min(speed+dt*.2,27);
+  score+=Math.floor(speed*dt*2);
+  $('score').textContent=score;
+
+  if(now-lastSpawn>950){
+   createWave();
+   lastSpawn=now;
+  }
+
+  player.position.x+=(lanes[lane]-player.position.x)*Math.min(1,dt*12);
+  board.position.x=player.position.x;
+  const jumping=now<jumpEnd;
+  const sliding=now<slideEnd;
+  player.position.y=jumping?1.8*Math.sin(Math.PI*(jumpEnd-now)/850):0;
+  player.scale.y=sliding?.55:1;
+  legs.forEach((leg,i)=>leg.rotation.x=Math.sin(now/90+i*Math.PI)*.65);
+
+  const skateActive=now<skateEnd;
+  board.visible=skateActive;
+  if(skateActive){
+   $('skateFill').style.width=((skateEnd-now)/7000*100)+'%';
+  }else{
+   $('skateFill').style.width='0%';
+  }
+
+  for(const o of objects){
+   o.z+=speed*dt;
+   o.group.position.z=o.z;
+   if(o.type==='coin')o.group.rotation.y+=dt*3;
+
+   if(!o.hit&&Math.abs(o.z-4)<1.25&&o.l===lane&&now>graceUntil){
+    if(o.type==='coin'){
+     o.hit=true;
+     coins++;
+     $('coins').textContent=coins;
+     stopTimer();
+    }else if(!jumping&&!sliding){
+     o.hit=true;
+     if(skateActive){
+      skateEnd=0;
+      board.visible=false;
+      $('message').textContent='O skate protegeu-te! 🛹';
+     }else{
+      endGame();
+      break;
+     }
+    }
+   }
+  }
+
+  objects=objects.filter(o=>{
+   if(o.z>13||o.hit){
+    scene.remove(o.group);
+    return false;
+   }
+   return true;
+  });
+
+  sleepers.forEach(s=>{
+   s.position.z+=speed*dt;
+   if(s.position.z>10)s.position.z=-155;
+  });
+ }
+
+ showTimer();
+ renderer.render(scene,camera);
 }
 requestAnimationFrame(animate);
 
 window.addEventListener('resize',()=>{
-camera.aspect=game.clientWidth/game.clientHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(game.clientWidth,game.clientHeight);
+ camera.aspect=game.clientWidth/game.clientHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(game.clientWidth,game.clientHeight);
 });
-
-}catch(error){
-console.error('Erro ao iniciar o TiroleteSubay:',error);
-$('message').textContent='Não foi possível carregar o jogo 3D. Atualiza a página ou verifica a ligação à internet.';
-}
 </script>
 </body>
 </html>
