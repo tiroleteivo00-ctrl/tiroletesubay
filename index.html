@@ -3,55 +3,50 @@
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLAYER54 - Zombie Survival</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYER54 - Survival</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#111;color:white;font-family:Arial}
 canvas{display:block}
-
+button{cursor:pointer;border:1px solid #a33;background:#a71919;color:white;padding:12px 20px;border-radius:5px;font-weight:bold}
+button:hover{background:#e22}
 #menu{
-position:fixed;inset:0;z-index:10;
-background:linear-gradient(#0009,#000e),#252b30;
-display:flex;align-items:center;justify-content:center;
-flex-direction:column;text-align:center
+position:fixed;inset:0;z-index:10;background:linear-gradient(#080b0bcc,#080b0bee);
+display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center
 }
-h1{font-size:65px;color:#e22;margin:0;text-shadow:0 0 20px red}
-button{
-padding:12px 22px;margin:6px;border:0;border-radius:5px;
-background:#c21b1b;color:white;font-weight:bold;
-cursor:pointer;font-size:16px
-}
-button:hover{background:#f33}
-
-#hud{position:fixed;top:12px;left:15px;z-index:3;display:none}
-#coins{color:#ffd447;font-size:22px;font-weight:bold}
-#health{color:#70ed70;font-weight:bold}
-#shopButton{position:fixed;top:15px;right:15px;z-index:4;display:none}
-
+#menu h1{font-size:72px;color:#ed2929;margin:0;text-shadow:0 0 25px red}
+#menu p{color:#bbb}
+#hud{display:none;position:fixed;top:12px;left:15px;z-index:3;text-shadow:1px 2px 3px black}
+#hud p{margin:8px 0}
+#coins{color:#ffda43;font-size:21px}
+#health{color:#72ff78}
+#shopButton{display:none;position:fixed;right:15px;top:15px;z-index:4}
 #shop{
-position:fixed;inset:0;z-index:8;
-background:#000d;display:none;
-align-items:center;justify-content:center
+display:none;position:fixed;inset:0;z-index:12;
+background:#000d;align-items:center;justify-content:center;padding:12px
 }
 #shopPanel{
-background:#20252c;border:2px solid #a22;
-padding:25px;border-radius:12px;
-width:min(600px,94vw);text-align:center
+width:min(750px,96vw);max-height:90vh;overflow:auto;
+background:#171d25;border:2px solid #a22;border-radius:12px;padding:20px
 }
+#shopPanel h2{color:#f44;text-align:center}
+.weapons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .weapon{
-background:#303943;padding:12px;margin:10px;
-border-radius:8px;text-align:left
+background:#29323d;border:1px solid #56616c;border-radius:9px;padding:14px
 }
-.weapon button{float:right}
-.weapon h3{margin:0 0 8px;color:#ff5555}
-.stat{color:#ddd;font-size:13px}
-#help{position:fixed;bottom:12px;left:12px;z-index:3;font-size:13px}
+.weapon .picture{font-size:45px;text-align:center;padding:8px}
+.weapon h3{color:#ff6868}
+.weapon p{font-size:13px;color:#ddd}
+.weapon button{width:100%;margin-top:8px}
+#closeShop{display:block;margin:15px auto 0}
 #crosshair{
-position:fixed;left:50%;top:50%;
-transform:translate(-50%,-50%);
-font-size:25px;display:none;pointer-events:none
+position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+font-size:28px;color:white;z-index:3;pointer-events:none;display:none;
+text-shadow:0 0 5px black
 }
+#help{position:fixed;bottom:10px;left:12px;z-index:3;font-size:12px;text-shadow:1px 1px 3px black}
+#notice{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:8;color:#ffd54b;font-weight:bold}
 </style>
 </head>
 <body>
@@ -59,9 +54,12 @@ font-size:25px;display:none;pointer-events:none
 <div id="menu">
 <h1>PLAYER54</h1>
 <p>ZOMBIE SURVIVAL</p>
-<p>Escolhe o teu personagem</p>
+<h3>ESCOLHE O TEU PERSONAGEM</h3>
+<div>
 <button onclick="choose('soldier')">SOLDADO</button>
 <button onclick="choose('survivor')">SOBREVIVENTE</button>
+</div>
+<br>
 <button onclick="startGame()">JOGAR</button>
 </div>
 
@@ -69,55 +67,55 @@ font-size:25px;display:none;pointer-events:none
 <h2>PLAYER54</h2>
 <p id="health">VIDA: 100</p>
 <p id="coins">🪙 MOEDAS: 0</p>
-<p id="kills">ZOMBIES: 0</p>
+<p id="kills">ELIMINAÇÕES: 0</p>
 <p id="currentWeapon">ARMA: PULSE</p>
 </div>
 
 <button id="shopButton" onclick="openShop()">🛒 LOJA DE ARMAS</button>
+<div id="crosshair">+</div>
+<div id="notice"></div>
+<div id="help">WASD: Andar | SHIFT: Correr | ESPAÇO: Saltar | Rato: Câmara | Clique esquerdo: Disparar | B: Loja</div>
 
 <div id="shop">
 <div id="shopPanel">
-<h2>🛒 LOJA PLAYER54</h2>
-<p>Compara as armas e escolhe a tua favorita.</p>
-<div id="weaponList"></div>
-<button onclick="closeShop()">FECHAR LOJA</button>
+<h2>🔫 LOJA DE ARMAS PLAYER54</h2>
+<p style="text-align:center">Compara as armas e escolhe a tua favorita.</p>
+<p id="shopCoins" style="text-align:center;color:#ffda43"></p>
+<div class="weapons" id="weaponList"></div>
+<button id="closeShop" onclick="closeShop()">FECHAR LOJA</button>
 </div>
 </div>
-
-<div id="crosshair">+</div>
-<div id="help">WASD: Andar | SHIFT: Correr | ESPAÇO: Saltar | Rato: Câmara | Clique: Disparar | B: Loja</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 <script>
 let scene,camera,renderer,player,weapon;
 let zombies=[],keys={};
 let playing=false,selected='soldier';
 let yaw=0,pitch=0,health=100,kills=0,coins=0;
-let velocityY=0,onGround=true;
+let velocityY=0,onGround=true,lastShot=0;
 let currentWeapon='Pulse';
 let owned=['Pulse'];
-let lastShot=0;
 let raycaster=new THREE.Raycaster();
+let clock=new THREE.Clock();
+let noticeTimer;
+let playerParts=[],zombieParts=[];
 
 const weapons={
-Pulse:{
-price:0,damage:1,delay:350,range:60,
-description:'Arma inicial equilibrada.'
-},
-Blaster:{
-price:5,damage:2,delay:550,range:75,
-description:'Mais potente e com maior alcance.'
-},
-Thunder:{
-price:12,damage:4,delay:950,range:90,
-description:'Muito potente, mas dispara lentamente.'
-}
+ Pulse:{price:0,damage:1,delay:350,range:65,icon:'🔫',description:'Arma inicial. Equilibrada.'},
+ Blaster:{price:5,damage:2,delay:500,range:85,icon:'⚡',description:'Mais potência e alcance.'},
+ Thunder:{price:12,damage:4,delay:850,range:110,icon:'💥',description:'Muito potente, mas lenta.'}
 };
+
+function message(text){
+let n=document.getElementById('notice');
+n.textContent=text;
+clearTimeout(noticeTimer);
+noticeTimer=setTimeout(()=>n.textContent='',2200);
+}
 
 function choose(type){
 selected=type;
-document.querySelectorAll('#menu button').forEach(b=>b.style.opacity=1);
+message('Personagem escolhido: '+type);
 }
 
 function startGame(){
@@ -130,149 +128,135 @@ playing=true;
 renderer.domElement.requestPointerLock();
 }
 
+function mat(color,roughness=0.9){
+return new THREE.MeshStandardMaterial({color,roughness});
+}
+
+function box(parent,w,h,d,material,x,y,z){
+let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+m.position.set(x,y,z);
+m.castShadow=true;
+m.receiveShadow=true;
+parent.add(m);
+return m;
+}
+
+function sphere(parent,r,material,x,y,z){
+let m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);
+m.position.set(x,y,z);
+m.castShadow=true;
+parent.add(m);
+return m;
+}
+
+function limb(parent,x,y,z,w,h,d,material){
+let pivot=new THREE.Group();
+pivot.position.set(x,y,z);
+parent.add(pivot);
+box(pivot,w,h,d,material,0,-h/2,0);
+return pivot;
+}
+
 function init(){
 scene=new THREE.Scene();
 scene.background=new THREE.Color(0x89949a);
-scene.fog=new THREE.Fog(0x89949a,30,120);
+scene.fog=new THREE.Fog(0x89949a,35,135);
 
 camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,500);
 
 renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x444444,2));
 
 let sun=new THREE.DirectionalLight(0xffffff,2);
 sun.position.set(30,50,20);
+sun.castShadow=true;
 scene.add(sun);
 
+// CHAO
 let ground=new THREE.Mesh(
-new THREE.PlaneGeometry(200,200),
-new THREE.MeshStandardMaterial({color:0x454545})
+new THREE.PlaneGeometry(220,220),
+mat(0x454545)
 );
 ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
 scene.add(ground);
 
+// ESTRADA
 let road=new THREE.Mesh(
-new THREE.PlaneGeometry(18,200),
-new THREE.MeshStandardMaterial({color:0x222222})
+new THREE.PlaneGeometry(18,220),
+mat(0x202020)
 );
 road.rotation.x=-Math.PI/2;
-road.position.y=.02;
+road.position.y=.03;
 scene.add(road);
 
-for(let i=-90;i<100;i+=12){
-let line=new THREE.Mesh(
-new THREE.BoxGeometry(.3,.03,5),
-new THREE.MeshStandardMaterial({color:0xffffff})
-);
-line.position.set(0,.05,i);
-scene.add(line);
+for(let z=-100;z<110;z+=12){
+box(scene,.25,.04,5,mat(0xd5d5a5),0,.06,z);
 }
 
+// EDIFICIOS
 function building(x,z,w,h,d){
-let b=new THREE.Mesh(
-new THREE.BoxGeometry(w,h,d),
-new THREE.MeshStandardMaterial({color:0x777777})
-);
-b.position.set(x,h/2,z);
-scene.add(b);
+let wall=mat(0x66696b);
+let b=box(scene,w,h,d,wall,x,h/2,z);
 
 for(let y=2;y<h-1;y+=3){
 for(let xx=-w/2+1;xx<w/2;xx+=3){
-let win=new THREE.Mesh(
-new THREE.BoxGeometry(1.2,1.3,.12),
-new THREE.MeshStandardMaterial({color:0x283b45})
-);
-win.position.set(x+xx,y,z-d/2-.08);
-scene.add(win);
+box(scene,1.1,1.2,.12,mat(0x273b48),x+xx,y,z-d/2-.08);
 }
 }
+box(scene,w+.3,.3,d+.3,mat(0x34383b),x,h+.15,z);
 }
-
 for(let i=-4;i<=4;i++){
 if(i===0)continue;
-for(let z=-80;z<=80;z+=25){
-building(i*16,z,10,10+Math.random()*15,12);
+for(let z=-90;z<=90;z+=27){
+building(i*16,z,10,12+Math.random()*12,12);
 }
 }
 
+// CARROS
+function car(x,z,color){
+let c=new THREE.Group();
+box(c,3,1.1,5,mat(color),0,.8,0);
+box(c,2.5,.9,2.3,mat(0x25323b),0,1.65,-.3);
+for(let xx of [-1.4,1.4]){
+for(let zz of [-1.5,1.5]){
+let wheel=new THREE.Mesh(
+new THREE.CylinderGeometry(.42,.42,.3,16),
+mat(0x111111)
+);
+wheel.rotation.z=Math.PI/2;
+wheel.position.set(xx,.4,zz);
+c.add(wheel);
+}
+}
+c.position.set(x,0,z);
+scene.add(c);
+}
+for(let i=0;i<12;i++){
+car(Math.random()*45-22,Math.random()*150-75,0x70402d);
+}
+
+// ARVORES
 function tree(x,z){
-let trunk=new THREE.Mesh(
-new THREE.CylinderGeometry(.3,.5,3),
-new THREE.MeshStandardMaterial({color:0x56351c})
-);
-trunk.position.set(x,1.5,z);
-scene.add(trunk);
-
-let leaves=new THREE.Mesh(
-new THREE.SphereGeometry(2.5),
-new THREE.MeshStandardMaterial({color:0x284d28})
-);
-leaves.position.set(x,4,z);
-scene.add(leaves);
+let t=new THREE.Group();
+let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,3),mat(0x593b25));
+trunk.position.y=1.5;
+t.add(trunk);
+sphere(t,2.1,mat(0x244d2d),0,4,0);
+t.position.set(x,0,z);
+scene.add(t);
 }
 for(let i=0;i<35;i++)tree(Math.random()*140-70,Math.random()*180-90);
 
-function car(x,z){
-let c=new THREE.Mesh(
-new THREE.BoxGeometry(3,1.3,5),
-new THREE.MeshStandardMaterial({color:0x702d26})
-);
-c.position.set(x,.8,z);
-scene.add(c);
-}
-for(let i=0;i<15;i++)car(Math.random()*45-22,Math.random()*150-75);
+// PERSONAGEM
+createPlayer();
 
-// PERSONAGEM MELHORADO
-player=new THREE.Group();
-
-let bodyMat=new THREE.MeshStandardMaterial({
-color:selected==='soldier'?0x344c38:0x263e65
-});
-let skin=new THREE.MeshStandardMaterial({color:0xd6aa82});
-let dark=new THREE.MeshStandardMaterial({color:0x222222});
-
-function part(parent,geo,mat,x,y,z){
-let m=new THREE.Mesh(geo,mat);
-m.position.set(x,y,z);
-parent.add(m);
-return m;
-}
-
-part(player,new THREE.BoxGeometry(.9,1.1,.5),bodyMat,0,1.55,0);
-part(player,new THREE.SphereGeometry(.32,16,16),skin,0,2.35,0);
-
-// Cabelo/capacete
-part(player,new THREE.SphereGeometry(.34,16,12,0,Math.PI*2,0,Math.PI/2),
-dark,0,2.4,0);
-
-for(let side of [-1,1]){
-// Braços
-let arm=part(player,new THREE.BoxGeometry(.28,.95,.3),bodyMat,
-side*.62,1.55,-.03);
-arm.rotation.z=side*-.12;
-
-// Mãos
-part(player,new THREE.BoxGeometry(.25,.25,.25),skin,
-side*.65,1.05,-.2);
-
-// Pernas
-part(player,new THREE.BoxGeometry(.32,.85,.35),dark,
-side*.25,.55,0);
-
-// Botas
-part(player,new THREE.BoxGeometry(.38,.2,.55),dark,
-side*.25,.13,-.08);
-}
-
-scene.add(player);
-player.position.set(0,0,0);
-
-// ARMA VISÍVEL
-createWeapon();
 for(let i=0;i<12;i++)createZombie();
 
 window.addEventListener('keydown',e=>{
@@ -290,7 +274,7 @@ renderer.domElement.requestPointerLock();
 document.addEventListener('mousemove',e=>{
 if(document.pointerLockElement===renderer.domElement&&playing){
 yaw-=e.movementX*.002;
-pitch=Math.max(-.4,Math.min(.7,pitch+e.movementY*.002));
+pitch=Math.max(-.35,Math.min(.6,pitch+e.movementY*.002));
 }
 });
 
@@ -300,7 +284,14 @@ shoot();
 }
 });
 
+document.addEventListener('pointerlockchange',()=>{
+if(playing&&document.pointerLockElement!==renderer.domElement){
+message('Clica no jogo para voltar a controlar a câmara.');
+}
+});
+
 window.addEventListener('resize',()=>{
+if(!camera)return;
 camera.aspect=innerWidth/innerHeight;
 camera.updateProjectionMatrix();
 renderer.setSize(innerWidth,innerHeight);
@@ -310,67 +301,178 @@ updateHUD();
 animate();
 }
 
-// CONSTRUIR ARMAS VISÍVEIS
+// PERSONAGEM MAIS COMPLETO
+function createPlayer(){
+player=new THREE.Group();
+playerParts=[];
+
+let clothes=mat(selected==='soldier'?0x354c36:0x293d62);
+let skin=mat(0xc58e6b);
+let boots=mat(0x17191b);
+let detail=mat(0x252a30);
+
+// Tronco
+box(player,.85,1.05,.48,clothes,0,1.65,0);
+box(player,.9,.22,.52,detail,0,1.15,0);
+
+// Cabeça e pescoço
+box(player,.25,.2,.25,skin,0,2.25,0);
+sphere(player,.31,skin,0,2.55,0);
+
+// Cabelo/capacete
+sphere(player,.32,mat(selected==='soldier'?0x273329:0x29211d),0,2.68,0);
+
+// Olhos
+box(player,.07,.045,.025,mat(0x171717),-.11,2.57,-.29);
+box(player,.07,.045,.025,mat(0x171717),.11,2.57,-.29);
+
+// Colete
+box(player,.65,.6,.07,detail,0,1.68,-.26);
+box(player,.13,.2,.04,mat(0x9a873e),0,1.8,-.31);
+
+// Braços articulados
+let armL=limb(player,-.55,2.05,0,.24,.8,.27,clothes);
+let armR=limb(player,.55,2.05,0,.24,.8,.27,clothes);
+playerParts.push(armL,armR);
+
+// Mãos
+sphere(player,.15,skin,-.55,1.25,0);
+sphere(player,.15,skin,.55,1.25,-.2);
+
+// Pernas articuladas
+let legL=limb(player,-.23,1.15,0,.3,.85,.35,boots);
+let legR=limb(player,.23,1.15,0,.3,.85,.35,boots);
+playerParts.push(legL,legR);
+
+// Joelheiras
+box(player,.34,.23,.38,detail,-.23,.7,-.02);
+box(player,.34,.23,.38,detail,.23,.7,-.02);
+
+// Cinto
+box(player,.86,.12,.52,mat(0x171717),0,1.12,0);
+
+// Arma
+createWeapon();
+
+player.position.set(0,0,0);
+scene.add(player);
+}
+
+// ARMA NA MÃO
 function createWeapon(){
 if(weapon)player.remove(weapon);
 
 weapon=new THREE.Group();
-let material=new THREE.MeshStandardMaterial({color:0x30343a});
-let detail=new THREE.MeshStandardMaterial({color:0xc52b2b});
+let metal=mat(0x303a42);
+let red=mat(0x9e2525);
+let black=mat(0x111820);
 
-part(weapon,new THREE.BoxGeometry(.22,.22,.85),material,0,0,0);
-part(weapon,new THREE.BoxGeometry(.24,.25,.35),detail,0,-.02,-.35);
-part(weapon,new THREE.BoxGeometry(.12,.4,.15),material,0,-.25,.12);
-part(weapon,new THREE.BoxGeometry(.08,.08,.25),detail,0,.12,-.45);
+// Corpo
+box(weapon,.2,.22,.85,metal,0,0,0);
+box(weapon,.22,.23,.25,red,0,0,-.25);
 
-weapon.position.set(.65,1.55,-.48);
+// Cano
+box(weapon,.09,.09,.45,black,0,.02,-.58);
+
+// Mira
+box(weapon,.08,.08,.12,red,0,.15,-.12);
+
+// Pega
+box(weapon,.14,.35,.16,black,0,-.23,.12);
+
+// Detalhes
+box(weapon,.23,.05,.35,black,0,.14,-.2);
+
+weapon.position.set(.56,1.55,-.48);
+weapon.rotation.x=-.08;
 player.add(weapon);
 }
 
-// ZOMBIES
+// ZOMBIES MELHORADOS
 function createZombie(){
 let z=new THREE.Group();
-let green=new THREE.MeshStandardMaterial({color:0x47754b});
-let skin=new THREE.MeshStandardMaterial({color:0x91a17b});
+z.userData.hp=3;
+z.userData.lastAttack=0;
+z.userData.phase=Math.random()*6;
 
-let body=part(z,new THREE.BoxGeometry(.9,1.2,.6),green,0,1.3,0);
-body.userData.zombie=z;
+let clothes=mat(0x52654a);
+let skin=mat(0x82947b);
+let dark=mat(0x302d28);
+let red=mat(0x5c2424);
 
-let head=part(z,new THREE.SphereGeometry(.4),skin,0,2.2,0);
-head.userData.zombie=z;
+// Corpo
+box(z,.75,1,.42,clothes,0,1.45,0);
+box(z,.78,.18,.45,dark,0,.95,0);
 
-for(let side of [-1,1]){
-let arm=part(z,new THREE.BoxGeometry(.25,.9,.25),green,side*.6,1.4,-.05);
-arm.userData.zombie=z;
-let leg=part(z,new THREE.BoxGeometry(.3,.8,.3),green,side*.25,.4,0);
-leg.userData.zombie=z;
-}
+// Cabeça
+sphere(z,.32,skin,0,2.22,0);
+box(z,.12,.06,.025,red,-.12,2.25,-.29);
+box(z,.12,.06,.025,red,.12,2.25,-.29);
 
-z.position.set(Math.random()*70-35,0,Math.random()*100-50);
-z.userData.hp=4;
+// Boca
+box(z,.22,.06,.025,dark,0,2.08,-.29);
+
+// Cabelo
+sphere(z,.34,dark,0,2.43,.04);
+
+// Braços
+let a=limb(z,-.52,1.95,0,.23,.85,.25,clothes);
+let b=limb(z,.52,1.95,0,.23,.85,.25,clothes);
+
+// Mãos
+sphere(z,.16,skin,-.52,1.12,0);
+sphere(z,.16,skin,.52,1.12,0);
+
+// Pernas
+let l=limb(z,-.2,.95,0,.28,.8,.3,dark);
+let r=limb(z,.2,.95,0,.28,.8,.3,dark);
+
+// Pequenos detalhes de roupa
+box(z,.18,.45,.04,red,-.24,1.48,-.23);
+
+z.userData.parts=[a,b,l,r];
+z.userData.phase=Math.random()*6;
+
+z.position.set(Math.random()*65-32,0,Math.random()*100-50);
 scene.add(z);
 zombies.push(z);
 }
 
+function findZombie(object){
+let current=object;
+while(current){
+if(current.userData&&current.userData.hp!==undefined)return current;
+current=current.parent;
+}
+return null;
+}
+
+// DISPARAR
 function shoot(){
 let now=performance.now();
 let stats=weapons[currentWeapon];
+
 if(now-lastShot<stats.delay)return;
 lastShot=now;
 
+// Mira no centro do ecrã
 raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
 raycaster.far=stats.range;
 
 let objects=[];
-zombies.forEach(z=>z.traverse(o=>{
+zombies.forEach(z=>{
+z.traverse(o=>{
 if(o.isMesh)objects.push(o);
-}));
+});
+});
 
-let hits=raycaster.intersectObjects(objects);
+let hits=raycaster.intersectObjects(objects,false);
+
 if(hits.length){
-let target=hits[0].object.userData.zombie;
+let target=findZombie(hits[0].object);
 if(target){
 target.userData.hp-=stats.damage;
+message('ACERTO!');
 if(target.userData.hp<=0){
 scene.remove(target);
 zombies=zombies.filter(z=>z!==target);
@@ -378,11 +480,21 @@ kills++;
 coins++;
 createZombie();
 updateHUD();
+message('+1 MOEDA!');
 }
 }
-}
+}else{
+message('FALHOU!');
 }
 
+// Efeito visual do disparo
+let flash=sphere(scene,.12,mat(0xffcc55),0,0,0);
+flash.position.copy(camera.position);
+flash.position.add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(3));
+setTimeout(()=>scene.remove(flash),70);
+}
+
+// LOJA
 function openShop(){
 if(!playing)return;
 document.getElementById('shop').style.display='flex';
@@ -398,29 +510,31 @@ if(playing)renderer.domElement.requestPointerLock();
 function showWeapons(){
 let list=document.getElementById('weaponList');
 list.innerHTML='';
+document.getElementById('shopCoins').textContent='AS TUAS MOEDAS: '+coins+' 🪙';
 
 for(let name in weapons){
 let w=weapons[name];
-let ownedWeapon=owned.includes(name);
-let selectedWeapon=currentWeapon===name;
+let isOwned=owned.includes(name);
+let isSelected=currentWeapon===name;
 
-let div=document.createElement('div');
-div.className='weapon';
+let card=document.createElement('div');
+card.className='weapon';
 
-let buttonText=selectedWeapon?'EQUIPADA':
-ownedWeapon?'EQUIPAR':'COMPRAR';
+let action=isSelected?'EQUIPADA':isOwned?'EQUIPAR':'COMPRAR';
 
-div.innerHTML=`
+card.innerHTML=`
+<div class="picture">${w.icon}</div>
 <h3>${name}</h3>
 <p>${w.description}</p>
-<p class="stat">Dano: ${w.damage} | Alcance: ${w.range} | Intervalo: ${w.delay} ms</p>
-<p class="stat">Preço: ${w.price} moedas</p>
-<button>${buttonText}</button>
-<div style="clear:both"></div>
+<p>DANO: ${w.damage}</p>
+<p>ALCANCE: ${w.range}</p>
+<p>VELOCIDADE: ${w.delay} ms</p>
+<p>PREÇO: ${w.price} 🪙</p>
+<button>${action}</button>
 `;
 
-div.querySelector('button').onclick=()=>buyWeapon(name);
-list.appendChild(div);
+card.querySelector('button').onclick=()=>buyWeapon(name);
+list.appendChild(card);
 }
 }
 
@@ -432,11 +546,12 @@ currentWeapon=name;
 createWeapon();
 updateHUD();
 showWeapons();
+message('Arma equipada: '+name);
 return;
 }
 
 if(coins<w.price){
-alert('Não tens moedas suficientes!');
+message('Não tens moedas suficientes!');
 return;
 }
 
@@ -446,23 +561,30 @@ currentWeapon=name;
 createWeapon();
 updateHUD();
 showWeapons();
+message('Nova arma comprada!');
 }
 
 function updateHUD(){
 document.getElementById('coins').textContent='🪙 MOEDAS: '+coins;
-document.getElementById('kills').textContent='ZOMBIES ELIMINADOS: '+kills;
+document.getElementById('kills').textContent='ELIMINAÇÕES: '+kills;
 document.getElementById('health').textContent='VIDA: '+health;
 document.getElementById('currentWeapon').textContent='ARMA: '+currentWeapon.toUpperCase();
 }
 
+// MOVIMENTO E ANIMAÇÕES
 function animate(){
 requestAnimationFrame(animate);
 if(!scene)return;
 
-if(playing){
-let speed=keys.ShiftLeft?.20:.11;
-let direction=new THREE.Vector3();
+let dt=Math.min(clock.getDelta(),.05);
+let time=clock.elapsedTime;
 
+if(playing){
+let moving=keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD;
+let running=keys.ShiftLeft||keys.ShiftRight;
+let speed=running?.24:.12;
+
+let direction=new THREE.Vector3();
 if(keys.KeyW)direction.z-=1;
 if(keys.KeyS)direction.z+=1;
 if(keys.KeyA)direction.x-=1;
@@ -487,18 +609,37 @@ onGround=true;
 
 player.rotation.y=yaw;
 
-let offset=new THREE.Vector3(0,4.5,8);
+// Animação das pernas e braços
+let swing=moving?Math.sin(time*(running?13:8))*.65:0;
+playerParts[0].rotation.x=swing;
+playerParts[1].rotation.x=-swing;
+playerParts[2].rotation.x=-swing;
+playerParts[3].rotation.x=swing;
+
+// Câmara atrás do jogador
+let offset=new THREE.Vector3(0,4.2,8);
 offset.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
 camera.position.copy(player.position).add(offset);
-camera.lookAt(player.position.x,player.position.y+1.5,player.position.z);
+camera.lookAt(
+player.position.x,
+player.position.y+1.65-pitch*3,
+player.position.z
+);
 
+// ZOMBIES SEGUEM O JOGADOR
 zombies.forEach(z=>{
 let d=player.position.clone().sub(z.position);
 let distance=d.length();
 
+let walk=Math.sin(time*7+z.userData.phase)*.5;
+z.userData.parts[0].rotation.x=walk;
+z.userData.parts[1].rotation.x=-walk;
+z.userData.parts[2].rotation.x=-walk;
+z.userData.parts[3].rotation.x=walk;
+
 if(distance>1.5){
 d.normalize();
-z.position.addScaledVector(d,.035);
+z.position.addScaledVector(d,.04);
 z.rotation.y=Math.atan2(d.x,d.z);
 }
 });
